@@ -61,11 +61,14 @@
 
 前端默认请求 `https://api.chatlz.dpdns.org`，由 `worker/api01-worker.js` 转发到上游模型服务。
 
-Cloudflare Worker 需要配置：
+Worker 采用 ES module 格式（`worker/api01-worker.js`），双通道工作：主通道走 Agnes，429 限流时自动降级到 Cloudflare Workers AI。在 Cloudflare Dashboard → Worker → 设置 → 变量与绑定 中配置：
 
-- `API_KEY`（机密）：上游 API Key，必填
-- `AI_CACHE`（可选 KV 命名空间）：缓存相同问题的回答，显著降低上游调用量
+- `API_KEY`（机密）：Agnes 上游 API Key，主通道使用
+- `AI`（Workers AI 绑定，绑定名必须为 `AI`）：**免密兜底通道**，无需 Token / 账号 ID，主通道限流时自动接管
+- `AI_CACHE`（可选 KV 命名空间）：缓存相同问题的回答，显著降低调用量
 - `UPSTREAM_API`（可选变量）：自定义上游地址，默认 `https://apihub.agnes-ai.com/v1/chat/completions`
+
+> 只要配置了 `AI` 绑定，即使 `API_KEY` 失效或 Agnes 持续限流，AI 解释也能通过 Workers AI 正常生成，无需用户填 Key。
 
 前端可选环境变量：
 

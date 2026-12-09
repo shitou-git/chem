@@ -72,11 +72,24 @@ export class RateLimitError extends Error {
   }
 }
 
-function parseRetryAfter(response: Response): number | undefined {
+function parseRetryAfter(response: Response, errorText?: string): number | undefined {
+  // 优先读响应头
   const raw = response.headers.get("Retry-After");
-  if (!raw) return undefined;
-  const seconds = Number(raw);
-  return Number.isFinite(seconds) && seconds > 0 ? Math.ceil(seconds) : undefined;
+  if (raw) {
+    const seconds = Number(raw);
+    if (Number.isFinite(seconds) && seconds > 0) return Math.ceil(seconds);
+  }
+  // 代理把等待秒数放在响应体 JSON 里（如 {"retryAfter": 530}），兼容读取
+  if (errorText) {
+    try {
+      const data = JSON.parse(errorText) as { retryAfter?: unknown };
+      const seconds = Number(data.retryAfter);
+      if (Number.isFinite(seconds) && seconds > 0) return Math.ceil(seconds);
+    } catch {
+      // 非 JSON 响应体，忽略
+    }
+  }
+  return undefined;
 }
 
 function describeHttpError(status: number, errorText: string, retryAfter?: number): Error {
@@ -284,7 +297,7 @@ export async function streamExplanation(
     if (!response.ok) {
       const errorText = await response.text();
       console.error("API 错误响应:", response.status, errorText);
-      throw describeHttpError(response.status, errorText, parseRetryAfter(response));
+      throw describeHttpError(response.status, errorText, parseRetryAfter(response, errorText));
     }
 
     if (!response.body) {
