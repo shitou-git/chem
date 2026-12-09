@@ -392,9 +392,9 @@
     "product": "K₂O",
     "productName": "氧化钾",
     "equation": "4K + O₂ → 2K₂O",
-    "condition": "点燃",
-    "description": "钾在氧气中燃烧生成氧化钾。",
-    "phenomenon": "钾在氧气中剧烈燃烧，火焰呈紫色（透过蓝色钴玻璃观察），生成黄色固体。",
+    "condition": "常温",
+    "description": "钾在空气中缓慢氧化生成白色氧化钾；在氧气中燃烧的主要产物是黄色超氧化钾（KO₂）。",
+    "phenomenon": "钾在空气中逐渐失去银白色光泽，表面生成白色氧化钾；在氧气中剧烈燃烧，火焰呈紫色（透过蓝色钴玻璃观察），生成黄色超氧化钾。",
     "safety": "注意防火，远离易燃物，备好灭火器材。",
     "relatedReactions": [
       "k2o-h2o-koh",
@@ -547,7 +547,7 @@
     "productName": "碳化钙",
     "equation": "Ca + 2C → CaC₂",
     "condition": "高温",
-    "description": "氧化钙与碳在高温电炉中反应（此处简化为单质化合）。",
+    "description": "钙与碳在高温下化合生成碳化钙（电石），工业上常用氧化钙与焦炭在电炉中反应制备。",
     "safety": "高温操作注意防烫，使用耐热容器和坩埚钳。"
   },
   {
@@ -2843,7 +2843,7 @@
     ],
     "product": "HCl + O₂",
     "productName": "盐酸和氧气",
-    "equation": "2HClO → 2HCl↑ + O₂↑",
+    "equation": "2HClO → 2HCl + O₂↑",
     "condition": "光照",
     "description": "次氯酸不稳定，见光分解，故氯水需现用现配。",
     "safety": "常规实验室安全操作：佩戴护目镜和实验服，在通风良好的环境中进行。",
@@ -5042,7 +5042,7 @@
     "productName": "四氟化硅和水",
     "equation": "SiO₂ + 4HF → SiF₄↑ + 2H₂O",
     "condition": "常温",
-    "description": "二氧化硅与氢氟酸反应，唯一能腐蚀玻璃的反应，不能用玻璃容器。",
+    "description": "二氧化硅与氢氟酸反应生成四氟化硅气体和水，氢氟酸是少数能腐蚀玻璃的酸，因此不能用玻璃容器盛放。",
     "ionicEquation": "SiO₂ + 4HF → SiF₄↑ + 2H₂O",
     "phenomenon": "氢氟酸腐蚀玻璃（试管壁变薄或消失），产生气体，因此氢氟酸必须用塑料瓶保存。",
     "industrialUse": "氢氟酸用于玻璃刻蚀——制作磨砂玻璃、芯片刻蚀",
@@ -5236,7 +5236,7 @@
     ],
     "product": "FeCl₂ + KCl + I₂",
     "productName": "氯化亚铁、氯化钾和碘",
-    "equation": "2FeCl₃ + 2KI → 2FeCl₂ + 2KCl + I₂↑",
+    "equation": "2FeCl₃ + 2KI → 2FeCl₂ + 2KCl + I₂",
     "condition": "常温",
     "description": "氯化铁氧化碘化钾生成碘单质，证明Fe³⁺氧化性强于I₂。",
     "safety": "常规实验室安全操作：佩戴护目镜和实验服，在通风良好的环境中进行。",
@@ -5845,7 +5845,7 @@
     "productName": "苯胺和四氧化三铁",
     "equation": "4C₆H₅NO₂ + 9Fe + 4H₂O → 4C₆H₅NH₂ + 3Fe₃O₄",
     "condition": "加热",
-    "description": "硝基苯被铁和盐酸还原为苯胺。",
+    "description": "硝基苯被铁粉还原为苯胺，铁被氧化为四氧化三铁。工业上也常用铁粉和盐酸体系进行这类还原。",
     "safety": "常规实验室安全操作：佩戴护目镜和实验服，在通风良好的环境中进行。"
   },
   {
@@ -5859,7 +5859,7 @@
     ],
     "product": "C₆H₂Br₃OH↓ + 3HBr",
     "productName": "三溴苯酚和溴化氢",
-    "equation": "C₆H₅OH + 3Br₂ → C₆H₂Br₃OH↓ + 3HBr↑",
+    "equation": "C₆H₅OH + 3Br₂ → C₆H₂Br₃OH↓ + 3HBr",
     "condition": "常温",
     "description": "苯酚与浓溴水反应生成白色三溴苯酚沉淀，检验苯酚。",
     "safety": "溴具有强腐蚀性和挥发性，操作需在通风橱中，佩戴防腐蚀手套。"
@@ -6273,9 +6273,9 @@
     ],
     "product": "HCl + O₂ + H₂O",
     "productName": "盐酸、氧气和水",
-    "equation": "HClO + H₂O₂ → HCl↑ + O₂↑ + H₂O",
+    "equation": "HClO + H₂O₂ → HCl + O₂↑ + H₂O",
     "condition": "常温",
-    "description": "次氯酸氧化双氧水，紫色石蕊先红后褪色。",
+    "description": "次氯酸氧化双氧水，生成盐酸并放出氧气，次氯酸的漂白性因此减弱。",
     "safety": "常规实验室安全操作：佩戴护目镜和实验服，在通风良好的环境中进行。",
     "relatedReactions": [
       "h-cl",
@@ -6636,7 +6636,7 @@
     "productName": "磷酸氢二钠和水",
     "equation": "H₃PO₄ + 2NaOH → Na₂HPO₄ + 2H₂O",
     "condition": "常温",
-    "description": "磷酸与氢氧化钠按2:1反应生成磷酸氢二钠。",
+    "description": "磷酸与氢氧化钠按1:2反应生成磷酸氢二钠。",
     "ionicEquation": "H₃PO₄ + 2OH⁻ → HPO₄²⁻ + 2H₂O",
     "safety": "氢氧化钠/氢氧化钾具强腐蚀性，佩戴防护手套和护目镜。皮肤接触立即用大量清水冲洗。",
     "relatedReactions": [
@@ -6686,16 +6686,16 @@
   },
   {
     "id": "phet-n2o5-synth",
-    "type": "化合",
+    "type": "氧化还原",
     "reactants": [
       "N",
       "O"
     ],
-    "product": "N₂O₅",
-    "productName": "五氧化二氮",
-    "equation": "2N₂ + 5O₂ → 2N₂O₅",
-    "condition": "放电",
-    "description": "氮气与氧气在放电条件下化合生成五氧化二氮。",
+    "product": "N₂O₅ + O₂",
+    "productName": "五氧化二氮和氧气",
+    "equation": "2NO₂ + O₃ → N₂O₅ + O₂",
+    "condition": "低温",
+    "description": "二氧化氮与臭氧在低温下反应生成五氧化二氮，是制备N₂O₅的方法之一。氮气与氧气放电只能生成一氧化氮，不能直接得到五氧化二氮。",
     "safety": "常规实验室安全操作：佩戴护目镜和实验服，在通风良好的环境中进行。"
   },
   {
@@ -6739,16 +6739,17 @@
   },
   {
     "id": "phet-n2o-synth",
-    "type": "化合",
+    "type": "氧化还原",
     "reactants": [
       "N",
+      "H",
       "O"
     ],
-    "product": "N₂O",
-    "productName": "一氧化二氮",
-    "equation": "2N₂ + O₂ → 2N₂O",
-    "condition": "高温",
-    "description": "氮气与氧气在高温下化合生成一氧化二氮（笑气）。",
+    "product": "N₂O + H₂O",
+    "productName": "一氧化二氮和水",
+    "equation": "2NH₃ + 2O₂ → N₂O↑ + 3H₂O",
+    "condition": "催化加热",
+    "description": "氨在催化剂作用下氧化可生成一氧化二氮（笑气），这是制备笑气的方法之一。氮气与氧气直接化合只生成一氧化氮，不生成笑气。",
     "safety": "高温操作注意防烫，使用耐热容器和坩埚钳。",
     "relatedReactions": [
       "hno3-zn-dilute",
@@ -6950,8 +6951,8 @@
     "product": "N₂ + O₂",
     "productName": "氮气和氧气",
     "equation": "2NO → N₂ + O₂",
-    "condition": "常温（缓慢）",
-    "description": "一氧化氮常温下缓慢分解为氮气和氧气。",
+    "condition": "高温或放电",
+    "description": "一氧化氮在常温下较稳定，在高温或放电条件下可分解为氮气和氧气。",
     "safety": "常规实验室安全操作：佩戴护目镜和实验服，在通风良好的环境中进行。",
     "relatedReactions": [
       "h-n",
@@ -7041,17 +7042,17 @@
   },
   {
     "id": "phet-c-h2o-ch4-co2",
-    "type": "其他",
+    "type": "氧化还原",
     "reactants": [
       "C",
       "H",
       "O"
     ],
-    "product": "CH₄ + CO₂",
-    "productName": "甲烷和二氧化碳",
-    "equation": "2C + 2H₂O → CH₄↑ + CO₂↑",
-    "condition": "高温",
-    "description": "碳与水蒸气在高温下反应生成甲烷和二氧化碳。",
+    "product": "CH₄ + H₂O",
+    "productName": "甲烷和水",
+    "equation": "CO₂ + 4H₂ → CH₄↑ + 2H₂O",
+    "condition": "催化加热",
+    "description": "二氧化碳与氢气在催化剂和加热条件下生成甲烷和水，可用于二氧化碳的资源化利用。碳与水蒸气高温反应实际生成一氧化碳和氢气（水煤气），不直接生成甲烷。",
     "safety": "高温操作注意防烫，使用耐热容器和坩埚钳。 注意防火，远离易燃物，备好灭火器材。",
     "relatedReactions": [
       "h-c",
@@ -7245,7 +7246,7 @@
     "productName": "二氧化氮和水",
     "equation": "4NH₃ + 7O₂ → 4NO₂ + 6H₂O",
     "condition": "催化高温",
-    "description": "氨气在过量氧气和催化条件下氧化为二氧化氮。",
+    "description": "氨气在过量氧气中先催化氧化为一氧化氮，一氧化氮继续被氧气氧化为二氧化氮；总反应可表示为氨氧化生成二氧化氮和水。",
     "safety": "二氧化氮为红棕色有毒气体，吸入可致肺水肿。需在通风橱中操作。 氨气有强烈刺激性气味，高浓度吸入有害。需在通风橱中操作。 高温操作注意防烫，使用耐热容器和坩埚钳。",
     "relatedReactions": [
       "n-o2",
@@ -7471,7 +7472,7 @@
     ],
     "product": "BaSO₄↓",
     "productName": "硫酸钡",
-    "equation": "BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl↑",
+    "equation": "BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl",
     "condition": "常温",
     "description": "氯化钡与稀硫酸反应生成不溶于酸的白色硫酸钡沉淀，用于检验硫酸根离子。",
     "ionicEquation": "Ba²⁺ + SO₄²⁻ → BaSO₄↓",
@@ -7591,9 +7592,9 @@
     ],
     "product": "MnO₂",
     "productName": "二氧化锰",
-    "equation": "Mn + O₂ → MnO₂",
+    "equation": "2MnO + O₂ → 2MnO₂",
     "condition": "加热",
-    "description": "锰与氧气在加热条件下化合生成二氧化锰。",
+    "description": "一氧化锰在加热条件下与氧气化合生成二氧化锰。锰在氧气中燃烧的主要产物是四氧化三锰。",
     "safety": "常规实验室安全操作：佩戴护目镜和实验服，在通风良好的环境中进行。",
     "relatedReactions": [
       "decomp-kmno4",
@@ -9636,7 +9637,7 @@
     "productName": "硫酸钠",
     "equation": "Na₂O₂ + SO₂ → Na₂SO₄",
     "condition": "常温",
-    "description": "过氧化钠与二氧化硫反应，与和CO₂反应不同，过氧化钠将SO₂直接氧化为硫酸钠，过氧化钠既是氧化剂又是还原剂。",
+    "description": "过氧化钠与二氧化硫反应生成硫酸钠。过氧键中的氧由-1价降为-2价，过氧化钠只作氧化剂；SO₂中的硫由+4价升为+6价，被氧化。这与过氧化钠和CO₂的非氧化还原反应不同。",
     "safety": "常规实验室安全操作：佩戴护目镜和实验服，在通风良好的环境中进行。",
     "relatedReactions": [
       "double-naoh-h2so4",
@@ -9672,7 +9673,7 @@
     "productName": "氢氧化银和硝酸铵",
     "equation": "AgNO₃ + NH₃·H₂O → AgOH↓ + NH₄NO₃",
     "condition": "常温",
-    "description": "向硝酸银溶液中滴加少量氨水生成白色氢氧化银沉淀，是配制银氨溶液的第一步。",
+    "description": "向硝酸银溶液中滴加少量氨水，先生成白色的氢氧化银沉淀（极不稳定，实际常以棕褐色氧化银形式存在），是配制银氨溶液的第一步。",
     "ionicEquation": "Ag⁺ + NH₃·H₂O → AgOH↓ + NH₄⁺",
     "safety": "氨气有强烈刺激性气味，高浓度吸入有害。需在通风橱中操作。"
   },
@@ -9766,7 +9767,7 @@
     "productName": "乙二醇、二氧化锰和氢氧化钾",
     "equation": "3CH₂=CH₂ + 2KMnO₄ + 4H₂O → 3HOCH₂CH₂OH + 2MnO₂ + 2KOH",
     "condition": "中性或碱性、常温",
-    "description": "乙烯使酸性高锰酸钾溶液褪色，被氧化为乙二醇。这是检验碳碳双键的常用方法。",
+    "description": "乙烯使中性或弱碱性高锰酸钾溶液褪色，被氧化为乙二醇，同时生成二氧化锰。酸性高锰酸钾会把碳碳双键氧化断裂，不会停留在乙二醇。",
     "safety": "氢氧化钠/氢氧化钾具强腐蚀性，佩戴防护手套和护目镜。皮肤接触立即用大量清水冲洗。 强氧化剂，避免与有机物或还原性物质混合研磨，防止爆炸。",
     "relatedReactions": [
       "organic-pet"
@@ -9892,7 +9893,7 @@
     "productName": "乙酸和水",
     "equation": "5C₂H₅OH + 4KMnO₄ + 6H₂SO₄ → 5CH₃COOH + 4MnSO₄ + 2K₂SO₄ + 11H₂O",
     "condition": "酸性KMnO₄、加热",
-    "description": "乙醇被酸性高锰酸钾氧化为乙酸，高锰酸钾紫色褪去。此反应可用于检验酒驾（乙醇使酸性重铬酸钾由橙变绿）。",
+    "description": "乙醇被酸性高锰酸钾氧化为乙酸，高锰酸钾紫色褪去。此反应可用于检验酒驾；用酸性重铬酸钾时溶液由橙变绿，也是酒驾检测的常用原理。",
     "safety": "强氧化剂，避免与有机物或还原性物质混合研磨，防止爆炸。",
     "relatedReactions": [
       "ch3cooh-c2h5oh-ester",
@@ -10192,7 +10193,7 @@
     "productName": "葡萄糖酸、氧化亚铜和水",
     "equation": "CH₂OH(CHOH)₄CHO + 2Cu(OH)₂ → CH₂OH(CHOH)₄COOH + Cu₂O↓ + 2H₂O",
     "condition": "加热",
-    "description": "葡萄糖与新制氢氧化铜加热反应生成砖红色氧化亚铜沉淀。此反应用于糖尿病患者的尿糖检测（班氏试剂法）。",
+    "description": "葡萄糖与新制氢氧化铜加热反应生成砖红色氧化亚铜沉淀。此反应用于尿糖检测，原理与班氏试剂法相同。",
     "phenomenon": "葡萄糖溶液与新制氢氧化铜加热，先生成绛蓝色溶液（多羟基作用），加热后产生砖红色沉淀。",
     "safety": "常规实验室安全操作：佩戴护目镜和实验服，在通风良好的环境中进行。"
   },
@@ -10779,7 +10780,7 @@
     "productName": "铁、二氧化碳和水",
     "equation": "Fe₂O₃ + 3CO → 2Fe + 3CO₂",
     "condition": "高温还原（不是电化学，但属金属防腐相关）",
-    "description": "高炉炼铁核心反应：用CO将Fe₂O₃还原为铁，分步进行。",
+    "description": "用一氧化碳还原铁锈（主要成分Fe₂O₃）可得到铁，这也是高炉炼铁的核心反应。",
     "phenomenon": "红棕色Fe₂O₃逐渐变为灰色海绵状铁。尾气中含大量CO₂和未反应的CO。炉温约800-1000°C。",
     "industrialUse": "高炉炼铁核心还原反应",
     "dailyLife": "钢铁冶炼的第一步——从铁矿石到生铁",
@@ -10804,7 +10805,7 @@
     "condition": "过量氨水",
     "description": "银氨配合物形成：AgOH溶于过量氨水生成[Ag(NH₃)₂]OH，即Tollens试剂。",
     "ionicEquation": "AgOH + 2NH₃·H₂O → [Ag(NH₃)₂]⁺ + OH⁻ + 2H₂O",
-    "phenomenon": "棕色AgOH（或Ag₂O）沉淀溶于过量氨水，形成无色透明溶液。此溶液久置可能生成爆炸性Ag₃N（雷银），需现配现用。",
+    "phenomenon": "白色AgOH沉淀（迅速变为棕褐色Ag₂O）溶于过量氨水，形成无色透明溶液。此溶液久置可能生成爆炸性Ag₃N（雷银），需现配现用。",
     "industrialUse": "银镜反应（制镜工业、保温瓶镀银）、Tollens试剂检测醛基",
     "dailyLife": "暖水瓶内壁银光闪闪的镀层就是银镜反应的产物",
     "safety": "氨气有强烈刺激性气味，高浓度吸入有害。需在通风橱中操作。",
