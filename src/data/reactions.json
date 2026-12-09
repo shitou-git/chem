@@ -10171,11 +10171,11 @@
       "Ag",
       "N"
     ],
-    "product": "C₆H₁₂O₇ + Ag + NH₃ + H₂O",
-    "productName": "葡萄糖酸、银、氨气和水",
-    "equation": "CH₂OH(CHOH)₄CHO + 2[Ag(NH₃)₂]OH → CH₂OH(CHOH)₄COOH + 2Ag↓ + 4NH₃↑ + H₂O",
+    "product": "CH₂OH(CHOH)₄COONH₄ + Ag + NH₃ + H₂O",
+    "productName": "葡萄糖酸铵、银、氨气和水",
+    "equation": "CH₂OH(CHOH)₄CHO + 2[Ag(NH₃)₂]OH → CH₂OH(CHOH)₄COONH₄ + 2Ag↓ + 3NH₃↑ + H₂O",
     "condition": "水浴加热",
-    "description": "葡萄糖含醛基，能与银氨溶液发生银镜反应生成葡萄糖酸并在试管壁上形成光亮的银镜。此反应证明葡萄糖是还原性糖。",
+    "description": "葡萄糖分子中的醛基（—CHO）被氧化为羧酸盐（葡萄糖酸铵），碳的氧化数由 +1 升到 +3，失去 2 个电子，葡萄糖作还原剂；银氨络离子中的 Ag⁺ 得到电子被还原为 Ag，沉积成光亮银镜。此反应证明葡萄糖是还原性糖。",
     "phenomenon": "葡萄糖溶液与银氨溶液水浴加热，试管壁形成光亮银镜。用于尿糖检测。",
     "safety": "氨气有强烈刺激性气味，高浓度吸入有害。需在通风橱中操作。"
   },
