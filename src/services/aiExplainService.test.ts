@@ -22,4 +22,18 @@ describe("AI 解释提示词的化学事实约束", () => {
     expect(SYSTEM_PROMPT).toContain("不要杜撰人名反应");
     expect(SYSTEM_PROMPT).toContain("制镜、保温瓶镀银");
   });
+
+  it("约束“既是氧化剂又是还原剂”的判断", () => {
+    expect(SYSTEM_PROMPT).toContain("既是氧化剂又是还原剂");
+    expect(SYSTEM_PROMPT).toContain("过氧化钠只作氧化剂");
+  });
+
+  it("要求反应条件与产物自洽", () => {
+    expect(SYSTEM_PROMPT).toContain("酸性高锰酸钾的还原产物为 Mn²⁺");
+    expect(SYSTEM_PROMPT).toContain("放电只生成 NO");
+  });
+
+  it("禁止套用无关反应的现象", () => {
+    expect(SYSTEM_PROMPT).toContain("不要把无关反应的现象套到当前反应上");
+  });
 });
