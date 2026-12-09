@@ -167,7 +167,8 @@
 
   .manual-header {
     position: relative;
-    z-index: 10;
+    /* 高于 main 的 z-10，确保检索区的类型下拉能浮在周期表之上 */
+    z-index: 30;
     padding: clamp(24px, 3.5vw, 48px) 0 20px;
     border-bottom: 1px solid var(--color-rule);
   }
