@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Search, Sparkles, Layers, GitBranch, FlaskConical } from "lucide-react";
+import { Search, Layers, GitBranch, FlaskConical, ArrowUpRight, ChevronDown } from "lucide-react";
 import PeriodicTable from "@/components/PeriodicTable";
 import ReactionStage from "@/components/ReactionStage";
 import FavoritesDrawer from "@/components/FavoritesDrawer";
@@ -28,6 +28,14 @@ export default function Home() {
   const [showTypeDropdown, setShowTypeDropdown] = useState(false);
   const [labOpen, setLabOpen] = useState(false);
   const tableRef = useRef<HTMLDivElement>(null);
+
+  // 编排好的入场序列：挂载后统一触发，错峰显现
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
+    }, 30);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const selectedSymbols = useMemo(
     () => selectedElements.map((e) => e.symbol),
@@ -92,7 +100,7 @@ export default function Home() {
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
-      if (!target.closest(".relative")) {
+      if (!target.closest(".type-picker")) {
         setShowTypeDropdown(false);
       }
     };
@@ -104,17 +112,12 @@ export default function Home() {
   }, []);
 
   const handleElementClick = (symbol: string) => {
-    // 点击元素时清除搜索覆盖模式，恢复正常联动
     if (searchOverride) {
       setSearchOverride(false);
     }
     const element = ELEMENTS.find((e) => e.symbol === symbol);
     if (!element) return;
 
-    // 已有元素被选中时，只允许：
-    // 1. 取消已选元素（点击已选元素）
-    // 2. 点击高亮（reactive）元素继续选择
-    // 其他元素一律禁用，避免选了无反应的元素
     if (selectedElements.length > 0) {
       const isSelected = selectedSymbols.includes(symbol);
       if (!isSelected && !reactiveSymbols.includes(symbol)) {
@@ -136,7 +139,6 @@ export default function Home() {
 
     const q = query.trim().toLowerCase();
 
-    // 先尝试匹配元素
     const foundElement = ELEMENTS.find(
       (e) =>
         e.symbol.toLowerCase() === q ||
@@ -157,8 +159,6 @@ export default function Home() {
       return;
     }
 
-    // 精准物质搜索（如「氯气」→ 只匹配真正含 Cl₂ 的反应）。
-    // 按单个物质精确比对，不做 productName 子串匹配，也不会把一堆无关元素选中高亮。
     const substanceMatches = findSubstanceMatches(query.trim());
     if (substanceMatches.length > 0) {
       setSearchResult(null);
@@ -177,16 +177,10 @@ export default function Home() {
       return;
     }
 
-    // 解析化学别名（如生石灰 → 氧化钙）
     const resolvedQuery = resolveChemicalAlias(query.trim());
-
-    // 判断是否为方程式搜索（包含反应箭头）
     const isEquationSearch = query.includes("→") || query.includes("⇌") || query.includes("=");
-
-    // 判断是否为化合物搜索（如 CaSO4、NaOH）
     const isFormulaSearch = isChemicalFormula(resolvedQuery);
 
-    // 化合物搜索：直接返回包含该物质的所有反应
     if (isFormulaSearch && !isEquationSearch) {
       const substanceReactions = searchReactionsBySubstance(resolvedQuery);
       if (substanceReactions.length > 0) {
@@ -199,7 +193,6 @@ export default function Home() {
       }
     }
 
-    // 再尝试精确匹配产物名称（用户搜索"氧化钙"只显示氧化钙为产物的反应）
     const exactProductReactions = searchReactions(resolvedQuery, true);
     if (exactProductReactions.length > 0 && !isEquationSearch) {
       setSearchResult(null);
@@ -210,12 +203,10 @@ export default function Home() {
       return;
     }
 
-    // 再尝试搜索物质名称或反应类型（模糊匹配）
     const foundReactions = searchReactions(resolvedQuery);
     if (foundReactions.length > 0) {
       setSearchResult(null);
 
-      // 按反应类型搜索时，直接展示反应列表（不自动选中元素）
       const isTypeSearch = ["化合", "分解", "置换", "复分解", "氧化还原", "其他", "氧化", "还原"].includes(query.trim());
       if (isTypeSearch) {
         reset();
@@ -225,7 +216,6 @@ export default function Home() {
         return;
       }
 
-      // 方程式搜索：直接展示精确匹配的反应（不选中元素）
       if (isEquationSearch) {
         reset();
         setSearchOverride(true);
@@ -234,7 +224,6 @@ export default function Home() {
         return;
       }
 
-      // 兜底：模糊命中时直接列出反应，不再自动选中所有反应物元素造成无关高亮
       setSearchResult(null);
       reset();
       setSearchOverride(true);
@@ -247,93 +236,91 @@ export default function Home() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
-        <div className="absolute top-1/2 -right-40 h-96 w-96 rounded-full bg-fuchsia-500/10 blur-3xl" />
-        <div className="absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-violet-500/10 blur-3xl" />
+    <div className="manual-shell">
+      {/* 空间光晕：青 / 紫 / 品红，固定在背景层 */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -left-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-accent/10 blur-[100px]" />
+        <div className="absolute -right-40 top-1/4 h-[26rem] w-[26rem] rounded-full bg-plum/10 blur-[110px]" />
+        <div className="absolute -bottom-48 left-1/3 h-[26rem] w-[26rem] rounded-full bg-teal/[0.07] blur-[110px]" />
       </div>
 
-      <header className="relative z-20 flex flex-col gap-4 px-4 pb-2 pt-6 md:px-6 md:pt-8">
-        <div className="flex flex-col items-center gap-3 text-center md:flex-row md:justify-between md:text-left">
-          <div className="flex-shrink-0">
-            <h1 className="whitespace-nowrap bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-violet-400 bg-clip-text text-xl font-bold text-transparent md:text-2xl">
-              <Sparkles className="mr-1.5 inline h-5 w-5 text-cyan-400 md:mr-2 md:h-6 md:w-6" />
-              化学方程式互动实验室
+      {/* 页眉：非对称双栏，左侧标题占据主导，右侧检索区退居次位 */}
+      <header className="manual-header reveal">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="relative">
+            <span className="manual-eyebrow">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" />
+              Interactive Chemistry · 课堂演示手册
+            </span>
+            <h1 className="manual-title mt-3">
+              化学方程式
+              <br />
+              <span className="title-gradient">互动实验室</span>
             </h1>
-            <p className="mt-1 text-xs text-slate-400 md:text-sm">
-              点击元素 → 探索化合物 → 配平化学方程式
+            <p className="manual-subtitle mt-4 max-w-md leading-relaxed">
+              点击元素，观察它们如何相遇。
+              <br className="hidden sm:block" />
+              从一次猜想，到一个配平的方程式。
             </p>
-            <button
-              type="button"
-              onClick={() => setLabOpen(true)}
-              className="mt-2.5 inline-flex items-center gap-2 rounded-lg border border-cyan-500/50 bg-gradient-to-r from-cyan-500/15 to-fuchsia-500/15 px-3 py-1.5 text-xs font-semibold text-cyan-300 transition hover:border-cyan-400 hover:from-cyan-500/25 hover:to-fuchsia-500/25 hover:shadow-[0_0_16px_rgba(34,211,238,0.3)] md:text-sm"
-            >
-              <FlaskConical className="h-4 w-4" />
-              进入 3D 虚拟实验台
-              <span className="rounded-full bg-cyan-500/20 px-1.5 py-0.5 text-[10px] text-cyan-300">
-                NEW
-              </span>
-            </button>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <button type="button" onClick={() => setLabOpen(true)} className="btn-primary">
+                <FlaskConical className="h-4 w-4" />
+                进入课本实验室
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+              <span className="tag">6 个探究实验 · 先猜后做</span>
+            </div>
           </div>
 
-          <div className="flex w-full flex-col items-end gap-2">
-            <div className="relative w-full md:w-96">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    handleSearch(searchQuery);
-                  }
-                }}
-                placeholder="搜索元素、物质或反应类型"
-                className="w-full rounded-lg border border-slate-700 bg-slate-900/70 py-2 pl-9 pr-20 text-sm text-slate-200 placeholder-slate-500 backdrop-blur focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
-              />
-              <button
-                onClick={() => handleSearch(searchQuery)}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md bg-cyan-600 px-3 py-1 text-xs font-medium text-white transition hover:bg-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50"
-              >
-                搜索
-              </button>
+          <div className="relative w-full shrink-0 lg:w-[420px]">
+            <div className="chapter-mark pointer-events-none absolute -top-24 right-0 hidden sm:block" aria-hidden="true">
+              01
             </div>
-
-            <div className="relative">
-              <span className="text-xs text-slate-500">按类型：</span>
-              <button
-                type="button"
-                onClick={() => setShowTypeDropdown(!showTypeDropdown)}
-                className={cn(
-                  "ml-1 inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1 text-xs text-slate-300 transition hover:border-slate-500",
-                  showTypeDropdown && "border-cyan-500 bg-cyan-500/10"
-                )}
-              >
-                {searchQuery.trim() && REACTION_TYPES.includes(searchQuery as ReactionType)
-                  ? searchQuery
-                  : "选择类型"}
-                <svg
-                  className={cn(
-                    "h-3 w-3 transition-transform",
-                    showTypeDropdown && "rotate-180"
-                  )}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+            <div className="relative z-10">
+              <label className="field-label mb-2 block" htmlFor="chem-search">
+                检索 / SEARCH
+              </label>
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-faint" />
+                <input
+                  id="chem-search"
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") handleSearch(searchQuery);
+                  }}
+                  placeholder="元素、物质或反应类型…"
+                  className="field-input pl-10 pr-20"
+                />
+                <button
+                  type="button"
+                  onClick={() => handleSearch(searchQuery)}
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-sm bg-accent px-3 py-1.5 text-xs font-semibold text-darkroom-950 transition hover:bg-accent-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-              </button>
+                  搜索
+                </button>
+              </div>
 
-              {showTypeDropdown && (
-                <div className="absolute right-0 top-full z-50 mt-1 min-w-[120px] rounded-lg border border-slate-700 bg-slate-900/95 shadow-xl backdrop-blur">
-                  <div className="p-1">
+              <div className="type-picker relative mt-3 flex items-center justify-end gap-2">
+                <span className="field-label">按类型筛选</span>
+                <button
+                  type="button"
+                  onClick={() => setShowTypeDropdown(!showTypeDropdown)}
+                  aria-expanded={showTypeDropdown}
+                  className={cn(
+                    "flex min-h-[36px] items-center gap-2 rounded-sm border border-rule bg-sheet px-3 text-xs font-medium text-ink-soft transition hover:border-accent hover:text-accent",
+                    showTypeDropdown && "border-accent text-accent"
+                  )}
+                >
+                  {searchQuery.trim() && REACTION_TYPES.includes(searchQuery as ReactionType)
+                    ? searchQuery
+                    : "选择类型"}
+                  <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", showTypeDropdown && "rotate-180")} />
+                </button>
+
+                {showTypeDropdown && (
+                  <div className="absolute right-0 top-full z-50 mt-1 w-32 paper-card overflow-hidden py-1 shadow-paper2">
                     {REACTION_TYPES.map((t) => (
                       <button
                         key={t}
@@ -343,52 +330,60 @@ export default function Home() {
                           setShowTypeDropdown(false);
                         }}
                         className={cn(
-                          "w-full rounded-md px-3 py-1.5 text-left text-xs transition",
+                          "block w-full px-3 py-1.5 text-left text-xs transition",
                           searchQuery.trim() === t
-                            ? "bg-cyan-500/20 text-cyan-300"
-                            : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                            ? "bg-accent-soft text-accent"
+                            : "text-ink-soft hover:bg-sheet-alt hover:text-ink"
                         )}
                       >
                         {t}
                       </button>
                     ))}
                   </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5 p-3 sm:p-4 md:p-6">
-        <div ref={tableRef}>
+      <main className="relative z-10 flex flex-1 flex-col gap-7 py-7">
+        <section ref={tableRef} className="reveal">
+          <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="section-heading">元素周期表</h2>
+              <p className="mt-1 pl-7 text-xs text-ink-faint">选择元素，寻找能与它发生反应的伙伴</p>
+            </div>
+            <span className="field-label hidden sm:block">PLATE I / 元素图谱</span>
+          </div>
+
           <PeriodicTable
             highlightSymbol={searchResult}
             onElementClick={handleElementClick}
           />
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/50 p-3 backdrop-blur">
-            <div className="flex flex-wrap items-center gap-3">
+          <div className="paper-card mt-3 flex flex-wrap items-center justify-between gap-3 p-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               {(Object.keys(GROUP_COLORS) as ElementGroup[]).map((group) => (
                 <div key={group} className="flex items-center gap-1.5">
                   <span
-                    className="h-3 w-3 rounded-full"
+                    className="h-2.5 w-2.5 rounded-[1px]"
                     style={{ backgroundColor: GROUP_COLORS[group] }}
                   />
-                  <span className="text-xs text-slate-400">{GROUP_LABELS[group]}</span>
+                  <span className="text-xs text-ink-soft">{GROUP_LABELS[group]}</span>
                 </div>
               ))}
             </div>
 
-            <div className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-950/50 p-0.5">
+            <div className="flex items-center gap-1 rounded-sm border border-rule bg-sheet-alt p-0.5">
               <button
                 type="button"
                 onClick={() => setHighlightMode("element")}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition",
+                  "flex min-h-[36px] items-center gap-1.5 rounded-sm px-3 text-xs font-medium transition",
                   highlightMode === "element"
-                    ? "bg-cyan-500/20 text-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.25)]"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? "bg-accent text-white shadow-paper1"
+                    : "text-ink-soft hover:text-ink"
                 )}
               >
                 <Layers className="h-3.5 w-3.5" />
@@ -398,10 +393,10 @@ export default function Home() {
                 type="button"
                 onClick={() => setHighlightMode("compound")}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition",
+                  "flex min-h-[36px] items-center gap-1.5 rounded-sm px-3 text-xs font-medium transition",
                   highlightMode === "compound"
-                    ? "bg-fuchsia-500/20 text-fuchsia-400 shadow-[0_0_10px_rgba(232,121,249,0.25)]"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? "bg-accent text-white shadow-paper1"
+                    : "text-ink-soft hover:text-ink"
                 )}
               >
                 <GitBranch className="h-3.5 w-3.5" />
@@ -409,23 +404,23 @@ export default function Home() {
               </button>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className="w-full">
+        <section className="reveal">
           <ReactionStage />
-        </div>
+        </section>
       </main>
+
+      <footer className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-rule py-5 text-xs text-ink-faint">
+        <p>课堂演示模式 · 支持触摸操作 · 方程式自动保存到浏览器本地</p>
+        <p className="font-mono">@Stone || v{__APP_VERSION__}</p>
+      </footer>
 
       <FavoritesDrawer />
 
       {labOpen && (
         <VirtualLabModal isOpen={labOpen} onClose={() => setLabOpen(false)} />
       )}
-
-      <footer className="relative z-10 pb-6 pt-2 text-center text-xs text-slate-500">
-        <p>课堂演示模式 · 支持触摸操作 · 方程式自动保存到浏览器本地</p>
-        <p className="mt-1 font-mono">@Stone || v{__APP_VERSION__}</p>
-      </footer>
     </div>
   );
 }

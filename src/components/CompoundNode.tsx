@@ -70,24 +70,24 @@ function CompoundNodeComponent({ data, selected }: NodeProps<CompoundNodeType>) 
       <div
         className={`
           relative flex items-center justify-center
-          rounded-full border-2 bg-slate-900/95 px-4 py-2
+          rounded-full border-2 bg-darkroom-900/95 px-4 py-2
           font-medium text-sm
           transition-all duration-200 cursor-pointer
-          ${selected ? "border-cyan-400 ring-2 ring-cyan-400/50 scale-105" : "border-slate-700"}
-          ${canExpand ? "hover:border-cyan-500" : ""}
+          ${selected ? "border-gold-400 ring-2 ring-gold-400/50 scale-105" : "border-darkroom-700"}
+          ${canExpand ? "hover:border-gold-500" : ""}
         `}
         style={{
-          color: color || "#94a3b8",
-          boxShadow: selected ? `0 0 20px ${color || "#94a3b8"}40` : `0 0 10px ${color || "#94a3b8"}20`,
+          color: color || "#806b4c",
+          boxShadow: selected ? `0 0 20px ${color || "#806b4c"}40` : `0 0 10px ${color || "#806b4c"}20`,
           minWidth: "80px",
         }}
       >
         {canExpand && (
           <div className="absolute -left-6 top-1/2 -translate-y-1/2 flex items-center justify-center">
             {isExpanded ? (
-              <ChevronRight className="h-4 w-4 text-cyan-400 opacity-60 hover:opacity-100 transition-opacity" />
+              <ChevronRight className="h-4 w-4 text-gold-400 opacity-60 hover:opacity-100 transition-opacity" />
             ) : (
-              <ChevronLeft className="h-4 w-4 text-cyan-400 opacity-60 hover:opacity-100 transition-opacity" />
+              <ChevronLeft className="h-4 w-4 text-gold-400 opacity-60 hover:opacity-100 transition-opacity" />
             )}
           </div>
         )}
@@ -104,26 +104,26 @@ function CompoundNodeComponent({ data, selected }: NodeProps<CompoundNodeType>) 
         <Handle
           type="target"
           position={Position.Left}
-          className="!h-2 !w-2 !border-slate-700 !bg-slate-800"
+          className="!h-2 !w-2 !border-darkroom-700 !bg-darkroom-800"
           isConnectable={false}
         />
         <span className="z-10 whitespace-nowrap">{label}</span>
         {compoundName && (
-          <span className="absolute -bottom-4 text-[10px] font-normal text-slate-500">
+          <span className="absolute -bottom-4 text-[10px] font-normal text-darkroom-500">
             {compoundName}
           </span>
         )}
         <Handle
           type="source"
           position={Position.Right}
-          className="!h-2 !w-2 !border-slate-700 !bg-slate-800"
+          className="!h-2 !w-2 !border-darkroom-700 !bg-darkroom-800"
           isConnectable={false}
         />
       </div>
 
       {showInfo && shortInfo && (
         <div
-          className="absolute left-1/2 -translate-x-1/2 -top-8 z-30 rounded-md border border-slate-600 bg-slate-800/95 px-2 py-0.5 text-xs text-slate-200 whitespace-nowrap shadow-lg"
+          className="absolute left-1/2 -translate-x-1/2 -top-8 z-30 rounded-md border border-darkroom-600 bg-darkroom-800/95 px-2 py-0.5 text-xs text-darkroom-200 whitespace-nowrap shadow-lg"
           onClick={(e) => e.stopPropagation()}
         >
           {shortInfo}

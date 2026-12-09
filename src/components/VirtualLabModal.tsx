@@ -151,42 +151,42 @@ export default function VirtualLabModal({
   const GuidanceIcon = guidance.icon;
 
   return (
-    <div className="fixed inset-0 z-[70] flex flex-col bg-slate-950/95 backdrop-blur">
+    <div className="fixed inset-0 z-[70] flex flex-col bg-darkroom-950/95 backdrop-blur">
       {/* 顶部标题栏 */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-darkroom-800 px-4 py-3">
         <div className="flex items-center gap-2.5">
-          <div className="rounded-lg bg-gradient-to-br from-cyan-500/20 to-fuchsia-500/20 p-2">
-            <FlaskConical className="h-5 w-5 text-cyan-400" />
+          <div className="rounded-lg bg-gradient-to-br from-gold-500/20 to-accent-500/20 p-2">
+            <FlaskConical className="h-5 w-5 text-gold-400" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-slate-100 md:text-lg">课本实验室</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="text-base font-bold text-darkroom-100 md:text-lg">课本实验室</h2>
+            <p className="text-xs text-darkroom-400">
               人教版九年级化学 · 先猜想 → 动手做 → 对答案
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900/80 p-0.5">
+        <div className="flex items-center gap-1 rounded-lg border border-darkroom-700 bg-darkroom-900/80 p-0.5">
           <button
             onClick={() => goLab(index - 1)}
-            className="rounded-md p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+            className="rounded-md p-1.5 text-darkroom-400 transition hover:bg-darkroom-800 hover:text-white"
             aria-label="上一个实验"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <span className="min-w-[64px] text-center text-xs text-slate-400">
+          <span className="min-w-[64px] text-center text-xs text-darkroom-400">
             {index + 1} / {VIRTUAL_LABS.length}
           </span>
           <button
             onClick={() => goLab(index + 1)}
-            className="rounded-md p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+            className="rounded-md p-1.5 text-darkroom-400 transition hover:bg-darkroom-800 hover:text-white"
             aria-label="下一个实验"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
-          <div className="mx-1 h-5 w-px bg-slate-700" />
+          <div className="mx-1 h-5 w-px bg-darkroom-700" />
           <button
             onClick={onClose}
-            className="rounded-md p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+            className="rounded-md p-1.5 text-darkroom-400 transition hover:bg-darkroom-800 hover:text-white"
             aria-label="关闭"
           >
             <X className="h-4 w-4" />
@@ -195,7 +195,7 @@ export default function VirtualLabModal({
       </div>
 
       {/* 实验选择条 */}
-      <div className="flex gap-2 overflow-x-auto border-b border-slate-800/70 px-4 py-2.5">
+      <div className="flex gap-2 overflow-x-auto border-b border-darkroom-800/70 px-4 py-2.5">
         {VIRTUAL_LABS.map((lab, i) => (
           <button
             key={lab.id}
@@ -203,8 +203,8 @@ export default function VirtualLabModal({
             className={cn(
               "flex flex-shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition",
               i === index
-                ? "border-cyan-500/60 bg-cyan-500/15 text-cyan-300"
-                : "border-slate-700 bg-slate-900/60 text-slate-400 hover:border-slate-500 hover:text-slate-200"
+                ? "border-gold-500/60 bg-gold-500/15 text-gold-300"
+                : "border-darkroom-700 bg-darkroom-900/60 text-darkroom-400 hover:border-darkroom-500 hover:text-darkroom-200"
             )}
           >
             <span className="font-mono">{lab.reagents[0].formula}</span>
@@ -214,14 +214,14 @@ export default function VirtualLabModal({
       </div>
 
       {/* 探究流程导航 */}
-      <div className="flex items-center justify-center gap-1 border-b border-slate-800/70 bg-slate-900/30 px-4 py-2">
+      <div className="flex items-center justify-center gap-1 border-b border-darkroom-800/70 bg-darkroom-900/30 px-4 py-2">
         {STAGES.map((s, i) => {
           const Icon = s.icon;
           const active = i === stageIndex;
           const passed = i < stageIndex;
           return (
             <div key={s.id} className="flex items-center gap-1">
-              {i > 0 && <ArrowRight className="mx-1 h-3.5 w-3.5 text-slate-600" />}
+              {i > 0 && <ArrowRight className="mx-1 h-3.5 w-3.5 text-darkroom-600" />}
               <button
                 onClick={() => {
                   if (s.id === "conclusion" && !predictDone) return;
@@ -232,10 +232,10 @@ export default function VirtualLabModal({
                 className={cn(
                   "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition",
                   active
-                    ? "bg-cyan-500/20 text-cyan-300 ring-1 ring-cyan-500/40"
+                    ? "bg-gold-500/20 text-gold-300 ring-1 ring-gold-500/40"
                     : passed
-                    ? "text-emerald-400 hover:bg-slate-800"
-                    : "text-slate-500",
+                    ? "text-teal-400 hover:bg-darkroom-800"
+                    : "text-darkroom-400",
                   (s.id === "experiment" || s.id === "conclusion") && !predictDone
                     ? "cursor-not-allowed opacity-50"
                     : "cursor-pointer"
@@ -245,10 +245,10 @@ export default function VirtualLabModal({
                   className={cn(
                     "flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold",
                     active
-                      ? "bg-cyan-500/30 text-cyan-200"
+                      ? "bg-gold-500/30 text-gold-200"
                       : passed
-                      ? "bg-emerald-500/20 text-emerald-300"
-                      : "bg-slate-800 text-slate-500"
+                      ? "bg-teal-500/20 text-teal-300"
+                      : "bg-darkroom-800 text-darkroom-400"
                   )}
                 >
                   {passed ? "✓" : i + 1}
@@ -266,8 +266,8 @@ export default function VirtualLabModal({
         <div className="relative min-h-[340px] flex-1">
           <Suspense
             fallback={
-              <div className="flex h-full items-center justify-center gap-3 text-sm text-slate-400">
-                <Loader2 className="h-5 w-5 animate-spin text-cyan-400" />
+              <div className="flex h-full items-center justify-center gap-3 text-sm text-darkroom-400">
+                <Loader2 className="h-5 w-5 animate-spin text-gold-400" />
                 正在准备实验器材…
               </div>
             }
@@ -280,14 +280,14 @@ export default function VirtualLabModal({
           </Suspense>
 
           {/* 方程式浮层 */}
-          <div className="pointer-events-none absolute left-3 top-3 rounded-xl border border-slate-700/70 bg-slate-900/85 px-3 py-2 backdrop-blur">
-            <div className="text-[10px] uppercase tracking-wider text-slate-500">
+          <div className="pointer-events-none absolute left-3 top-3 rounded-xl border border-darkroom-700/70 bg-darkroom-900/85 px-3 py-2 backdrop-blur">
+            <div className="text-[10px] uppercase tracking-wider text-darkroom-400">
               {stage === "conclusion" ? "课本文字表达式" : "化学方程式"}
             </div>
-            <div className="mt-0.5 font-mono text-sm font-semibold text-cyan-300 md:text-base">
+            <div className="mt-0.5 font-mono text-sm font-semibold text-gold-300 md:text-base">
               {stage === "conclusion" ? experiment.textbook.expression : experiment.equation}
             </div>
-            <div className="mt-1 text-[11px] text-slate-400">
+            <div className="mt-1 text-[11px] text-darkroom-400">
               {experiment.condition} · {experiment.medium}
             </div>
           </div>
@@ -299,23 +299,23 @@ export default function VirtualLabModal({
               guidance.tone === "amber"
                 ? "border-amber-500/50 bg-amber-500/15 text-amber-200"
                 : guidance.tone === "emerald"
-                ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-200"
+                ? "border-teal-500/50 bg-teal-500/15 text-teal-200"
                 : guidance.tone === "violet"
-                ? "border-violet-500/50 bg-violet-500/15 text-violet-200"
-                : "border-cyan-500/50 bg-cyan-500/15 text-cyan-200"
+                ? "border-plum-500/50 bg-plum-500/15 text-plum-200"
+                : "border-gold-500/50 bg-gold-500/15 text-gold-200"
             )}
           >
             <GuidanceIcon className="h-3.5 w-3.5" />
             {stage === "conclusion" ? "对照课本原文，看看结论对不对" : guidance.text}
           </div>
 
-          <div className="pointer-events-none absolute right-3 top-3 rounded-lg border border-slate-700/70 bg-slate-900/85 px-2.5 py-1.5 text-[11px] text-slate-500 backdrop-blur">
+          <div className="pointer-events-none absolute right-3 top-3 rounded-lg border border-darkroom-700/70 bg-darkroom-900/85 px-2.5 py-1.5 text-[11px] text-darkroom-400 backdrop-blur">
             拖拽空白处旋转视角 · 滚轮缩放
           </div>
         </div>
 
         {/* 探究面板 */}
-        <div className="w-full overflow-y-auto border-t border-slate-800 bg-slate-900/40 p-4 lg:w-[400px] lg:border-l lg:border-t-0">
+        <div className="w-full overflow-y-auto border-t border-darkroom-800 bg-darkroom-900/40 p-4 lg:w-[400px] lg:border-l lg:border-t-0">
           {stage === "predict" && (
             <PredictPanel
               experiment={experiment}
@@ -377,12 +377,12 @@ function PredictPanel({
   return (
     <div>
       <div className="mb-1 flex items-baseline gap-2">
-        <h3 className="text-lg font-bold text-slate-100">{experiment.title}</h3>
+        <h3 className="text-lg font-bold text-darkroom-100">{experiment.title}</h3>
         <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs text-amber-400">
           先猜一猜
         </span>
       </div>
-      <p className="mb-4 text-xs text-slate-500">{p.hint}</p>
+      <p className="mb-4 text-xs text-darkroom-400">{p.hint}</p>
 
       <div className="mb-3 flex items-start gap-2 rounded-xl border border-amber-600/30 bg-amber-500/5 p-3">
         <Lightbulb className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" />
@@ -397,12 +397,12 @@ function PredictPanel({
           const isAnswer = i === p.answer;
           const isChosen = i === selected;
           let style =
-            "border-slate-700 bg-slate-950/40 text-slate-300 hover:border-slate-500 hover:bg-slate-800/60";
+            "border-darkroom-600 bg-darkroom-950/40 text-darkroom-200 hover:border-gold-500/60 hover:bg-darkroom-800/60";
           if (done && isAnswer)
-            style = "border-emerald-500/60 bg-emerald-500/10 text-emerald-200";
+            style = "border-teal-500/60 bg-teal-500/10 text-teal-200";
           else if (done && isChosen && !isAnswer)
             style = "border-red-500/60 bg-red-500/10 text-red-200";
-          else if (done) style = "border-slate-800 bg-slate-950/30 text-slate-600";
+          else if (done) style = "border-darkroom-800 bg-darkroom-950/30 text-darkroom-600";
           return (
             <button
               key={i}
@@ -418,10 +418,10 @@ function PredictPanel({
                 className={cn(
                   "flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border text-xs font-bold",
                   done && isAnswer
-                    ? "border-emerald-400/60 bg-emerald-500/20 text-emerald-300"
+                    ? "border-teal-400/60 bg-teal-500/20 text-teal-300"
                     : done && isChosen
                     ? "border-red-400/60 bg-red-500/20 text-red-300"
-                    : "border-slate-600 text-slate-400"
+                    : "border-darkroom-600 text-darkroom-400"
                 )}
               >
                 {done && isAnswer ? "✓" : done && isChosen ? "✕" : String.fromCharCode(65 + i)}
@@ -437,16 +437,16 @@ function PredictPanel({
           className={cn(
             "mb-4 flex items-start gap-2 rounded-xl border p-3",
             correct
-              ? "border-emerald-500/40 bg-emerald-500/10"
+              ? "border-teal-500/40 bg-teal-500/10"
               : "border-red-500/40 bg-red-500/10"
           )}
         >
           {correct ? (
-            <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-400" />
+            <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-teal-400" />
           ) : (
             <XCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-red-400" />
           )}
-          <p className={cn("text-xs leading-relaxed", correct ? "text-emerald-200" : "text-red-200")}>
+          <p className={cn("text-xs leading-relaxed", correct ? "text-teal-200" : "text-red-200")}>
             {correct ? p.correct : p.wrong}
           </p>
         </div>
@@ -458,8 +458,8 @@ function PredictPanel({
         className={cn(
           "flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition",
           done
-            ? "bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30"
-            : "cursor-not-allowed bg-slate-800/50 text-slate-600"
+            ? "bg-gold-500/20 text-gold-300 hover:bg-gold-500/30"
+            : "cursor-not-allowed bg-darkroom-800/50 text-darkroom-600"
         )}
       >
         带着猜想去做实验 <ArrowRight className="h-4 w-4" />
@@ -495,27 +495,27 @@ function ExperimentPanel({
   return (
     <div>
       <div className="mb-1 flex items-baseline gap-2">
-        <h3 className="text-lg font-bold text-slate-100">{experiment.title}</h3>
-        <span className="rounded-full bg-cyan-500/15 px-2 py-0.5 text-xs text-cyan-400">
+        <h3 className="text-lg font-bold text-darkroom-100">{experiment.title}</h3>
+        <span className="rounded-full bg-gold-500/15 px-2 py-0.5 text-xs text-gold-400">
           动手实验
         </span>
       </div>
-      <p className="mb-4 text-xs text-slate-500">在 3D 实验台上亲自操作器材，观察现象</p>
+      <p className="mb-4 text-xs text-darkroom-400">在 3D 实验台上亲自操作器材，观察现象</p>
 
       {/* 当前引导 */}
-      <div className="mb-4 flex items-start gap-2 rounded-xl border border-cyan-600/30 bg-cyan-500/5 p-3">
-        <Hand className="mt-0.5 h-4 w-4 flex-shrink-0 text-cyan-400" />
+      <div className="mb-4 flex items-start gap-2 rounded-xl border border-gold-600/30 bg-gold-500/5 p-3">
+        <Hand className="mt-0.5 h-4 w-4 flex-shrink-0 text-gold-400" />
         <div>
-          <div className="mb-0.5 text-[11px] font-semibold uppercase tracking-wider text-cyan-400">
+          <div className="mb-0.5 text-[11px] font-semibold uppercase tracking-wider text-gold-400">
             下一步操作
           </div>
-          <p className="text-sm leading-relaxed text-cyan-100/90">{guidance}</p>
+          <p className="text-sm leading-relaxed text-gold-100/90">{guidance}</p>
         </div>
       </div>
 
       {/* 课本步骤 */}
       <div className="mb-4">
-        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-darkroom-400">
           <Beaker className="h-3.5 w-3.5" />
           课本实验步骤
         </div>
@@ -526,16 +526,16 @@ function ExperimentPanel({
               className={cn(
                 "flex gap-2 rounded-lg border px-2.5 py-1.5 text-xs transition",
                 stepsDone[Math.min(i, 2)]
-                  ? "border-cyan-500/40 bg-cyan-500/10 text-cyan-200"
-                  : "border-slate-800 bg-slate-950/40 text-slate-400"
+                  ? "border-gold-500/40 bg-gold-500/10 text-gold-200"
+                  : "border-darkroom-800 bg-darkroom-950/40 text-darkroom-400"
               )}
             >
               <span
                 className={cn(
                   "flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-bold",
                   stepsDone[Math.min(i, 2)]
-                    ? "bg-cyan-500/30 text-cyan-200"
-                    : "bg-slate-800 text-slate-500"
+                    ? "bg-gold-500/30 text-gold-200"
+                    : "bg-darkroom-800 text-darkroom-400"
                 )}
               >
                 {stepsDone[Math.min(i, 2)] ? "✓" : i + 1}
@@ -549,7 +549,7 @@ function ExperimentPanel({
       {/* 重置 */}
       <button
         onClick={onReset}
-        className="mb-4 flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/40 px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800"
+        className="mb-4 flex w-full items-center justify-center gap-1.5 rounded-lg border border-darkroom-700 bg-darkroom-800/40 px-3 py-2 text-sm font-medium text-darkroom-300 transition hover:bg-darkroom-800"
       >
         <RotateCcw className="h-4 w-4" />
         重置实验器材
@@ -560,18 +560,18 @@ function ExperimentPanel({
         className={cn(
           "mb-3 rounded-xl border p-3 transition",
           showPhenomenon
-            ? "border-violet-500/40 bg-violet-500/10"
-            : "border-slate-800 bg-slate-950/40"
+            ? "border-plum-500/40 bg-plum-500/10"
+            : "border-darkroom-800 bg-darkroom-950/40"
         )}
       >
-        <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-violet-300">
+        <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-plum-300">
           <Sparkles className="h-3.5 w-3.5" />
           实验现象
         </div>
         <p
           className={cn(
             "text-xs leading-relaxed",
-            showPhenomenon ? "text-slate-200" : "text-slate-600"
+            showPhenomenon ? "text-darkroom-200" : "text-darkroom-600"
           )}
         >
           {showPhenomenon ? experiment.phenomenon : "完成实验操作后，这里会显示观察到的现象…"}
@@ -579,19 +579,19 @@ function ExperimentPanel({
       </div>
 
       {/* 观察记录 */}
-      <div className="mb-3 rounded-xl border border-slate-800 bg-slate-950/40 p-3">
-        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-400">
+      <div className="mb-3 rounded-xl border border-darkroom-800 bg-darkroom-950/40 p-3">
+        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-darkroom-400">
           <ClipboardList className="h-3.5 w-3.5" />
           观察记录
-          <span className="ml-auto font-normal text-slate-600">{records.length} 条</span>
+          <span className="ml-auto font-normal text-darkroom-600">{records.length} 条</span>
         </div>
         {records.length === 0 ? (
-          <p className="text-xs text-slate-600">完成反应后，你看到的现象会自动记在这里。</p>
+          <p className="text-xs text-darkroom-600">完成反应后，你看到的现象会自动记在这里。</p>
         ) : (
           <ol className="space-y-1.5">
             {records.map((r, i) => (
-              <li key={i} className="flex gap-2 text-xs leading-relaxed text-slate-300">
-                <span className="font-mono text-cyan-500">{i + 1}.</span>
+              <li key={i} className="flex gap-2 text-xs leading-relaxed text-darkroom-300">
+                <span className="font-mono text-gold-500">{i + 1}.</span>
                 <span>{r}</span>
               </li>
             ))}
@@ -614,8 +614,8 @@ function ExperimentPanel({
         className={cn(
           "flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition",
           interaction.reacted
-            ? "bg-violet-500/20 text-violet-300 hover:bg-violet-500/30"
-            : "cursor-not-allowed bg-slate-800/50 text-slate-600"
+            ? "bg-plum-500/20 text-plum-300 hover:bg-plum-500/30"
+            : "cursor-not-allowed bg-darkroom-800/50 text-darkroom-600"
         )}
       >
         掀开课本上的结论 <ArrowRight className="h-4 w-4" />
@@ -639,31 +639,31 @@ function ConclusionPanel({
   return (
     <div>
       <div className="mb-1 flex items-baseline gap-2">
-        <h3 className="text-lg font-bold text-slate-100">课本上这么说</h3>
-        <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs text-emerald-400">
+        <h3 className="text-lg font-bold text-darkroom-100">课本上这么说</h3>
+        <span className="rounded-full bg-teal-500/15 px-2 py-0.5 text-xs text-teal-400">
           {t.page}
         </span>
       </div>
-      <p className="mb-4 text-xs text-slate-500">人教版九年级化学 · {t.chapter}</p>
+      <p className="mb-4 text-xs text-darkroom-400">人教版九年级化学 · {t.chapter}</p>
 
       <div
         className={cn(
           "mb-3 flex items-start gap-2 rounded-xl border p-3",
           correct
-            ? "border-emerald-500/40 bg-emerald-500/10"
+            ? "border-teal-500/40 bg-teal-500/10"
             : "border-amber-500/40 bg-amber-500/10"
         )}
       >
         {correct ? (
-          <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-400" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-teal-400" />
         ) : (
           <XCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-amber-400" />
         )}
         <div>
-          <div className={cn("mb-1 text-xs font-semibold", correct ? "text-emerald-300" : "text-amber-300")}>
+          <div className={cn("mb-1 text-xs font-semibold", correct ? "text-teal-300" : "text-amber-300")}>
             {correct ? "你的猜想是对的" : "你的猜想需要修正"}
           </div>
-          <p className={cn("text-xs leading-relaxed", correct ? "text-emerald-200/80" : "text-amber-200/80")}>
+          <p className={cn("text-xs leading-relaxed", correct ? "text-teal-200/80" : "text-amber-200/80")}>
             {correct
               ? experiment.predict.correct
               : `正确答案是：${experiment.predict.options[experiment.predict.answer]}`}
@@ -671,38 +671,38 @@ function ConclusionPanel({
         </div>
       </div>
 
-      <div className="mb-3 rounded-xl border border-slate-700 bg-slate-950/50 p-3">
-        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-cyan-400">
+      <div className="mb-3 rounded-xl border border-darkroom-700 bg-darkroom-950/50 p-3">
+        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-gold-400">
           <BookOpen className="h-3.5 w-3.5" />
           课本原文
         </div>
-        <p className="border-l-2 border-cyan-500/50 pl-3 text-xs leading-relaxed text-slate-300">
+        <p className="border-l-2 border-gold-500/50 pl-3 text-xs leading-relaxed text-darkroom-300">
           {t.quote}
         </p>
       </div>
 
-      <div className="mb-3 rounded-xl border border-slate-800 bg-slate-950/40 p-3">
-        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-violet-300">
+      <div className="mb-3 rounded-xl border border-darkroom-800 bg-darkroom-950/40 p-3">
+        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-plum-300">
           <Sparkles className="h-3.5 w-3.5" />
           为什么
         </div>
         <div
-          className="text-xs leading-relaxed text-slate-300"
+          className="text-xs leading-relaxed text-darkroom-300"
           dangerouslySetInnerHTML={{ __html: t.why }}
         />
       </div>
 
-      <div className="mb-3 flex flex-col items-center rounded-xl border border-emerald-500/30 bg-emerald-500/5 py-4">
-        <div className="mb-2 flex h-16 w-16 items-center justify-center rounded-full border-2 border-emerald-500/60 bg-emerald-500/10">
-          <Stamp className="h-8 w-8 text-emerald-400" />
+      <div className="mb-3 flex flex-col items-center rounded-xl border border-teal-500/30 bg-teal-500/5 py-4">
+        <div className="mb-2 flex h-16 w-16 items-center justify-center rounded-full border-2 border-teal-500/60 bg-teal-500/10">
+          <Stamp className="h-8 w-8 text-teal-400" />
         </div>
-        <div className="text-sm font-bold tracking-wider text-emerald-300">已掌握</div>
-        <div className="mt-1 text-[11px] text-emerald-500/70">{experiment.title}</div>
+        <div className="text-sm font-bold tracking-wider text-teal-300">已掌握</div>
+        <div className="mt-1 text-[11px] text-teal-500/70">{experiment.title}</div>
       </div>
 
       <button
         onClick={onBack}
-        className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-800/40 px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800"
+        className="flex w-full items-center justify-center gap-2 rounded-lg border border-darkroom-700 bg-darkroom-800/40 px-4 py-2 text-sm font-medium text-darkroom-300 transition hover:bg-darkroom-800"
       >
         <RotateCcw className="h-4 w-4" />
         再做一次实验

@@ -17,15 +17,16 @@ export interface ChemicalElement {
   col: number;
 }
 
+// 深色底上的分类色：高饱和霓虹色，保证发光反馈的辨识度
 export const GROUP_COLORS: Record<ElementGroup, string> = {
-  alkali: "#FF4D6D",
-  alkaline: "#FFB703",
-  transition: "#4895EF",
-  metal: "#E85D04",
-  metalloid: "#94A3B8",
-  nonmetal: "#06D6A0",
-  halogen: "#9D4EDD",
-  noble: "#00B4D8",
+  alkali: "#fb7185",
+  alkaline: "#fbbf24",
+  transition: "#38bdf8",
+  metal: "#fb923c",
+  metalloid: "#a5b4c4",
+  nonmetal: "#34d399",
+  halogen: "#c084fc",
+  noble: "#22d3ee",
 };
 
 export const GROUP_LABELS: Record<ElementGroup, string> = {

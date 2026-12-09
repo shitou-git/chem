@@ -70,13 +70,13 @@ function ElementNodeComponent({ data, selected }: NodeProps<ElementNodeType>) {
       <div
         className={`
           relative flex h-10 min-w-[40px] items-center justify-center
-          rounded-lg border-2 bg-slate-900/95 font-bold text-base
+          rounded-lg border-2 bg-darkroom-900/95 font-bold text-base
           px-2 transition-all duration-200 whitespace-nowrap
-          ${selected ? "border-cyan-400 ring-2 ring-cyan-400/50 scale-110" : "border-slate-700"}
+          ${selected ? "border-gold-400 ring-2 ring-gold-400/50 scale-110" : "border-darkroom-700"}
         `}
         style={{
-          color: color || "#64748b",
-          boxShadow: selected ? `0 0 20px ${color || "#64748b"}40` : `0 0 10px ${color || "#64748b"}20`,
+          color: color || "#806b4c",
+          boxShadow: selected ? `0 0 20px ${color || "#806b4c"}40` : `0 0 10px ${color || "#806b4c"}20`,
         }}
       >
         {hasPrecipitate && (
@@ -92,26 +92,26 @@ function ElementNodeComponent({ data, selected }: NodeProps<ElementNodeType>) {
         <Handle
           type="target"
           position={Position.Left}
-          className="!h-2 !w-2 !border-slate-700 !bg-slate-800"
+          className="!h-2 !w-2 !border-darkroom-700 !bg-darkroom-800"
           isConnectable={false}
         />
         <span className="z-10">{label}</span>
         {element && (
-          <span className="absolute -bottom-4 text-[10px] font-normal text-slate-500">
+          <span className="absolute -bottom-4 text-[10px] font-normal text-darkroom-500">
             {element.name}
           </span>
         )}
         <Handle
           type="source"
           position={Position.Right}
-          className="!h-2 !w-2 !border-slate-700 !bg-slate-800"
+          className="!h-2 !w-2 !border-darkroom-700 !bg-darkroom-800"
           isConnectable={false}
         />
       </div>
 
       {showInfo && shortInfo && (
         <div
-          className="absolute left-1/2 -translate-x-1/2 -top-7 z-30 rounded-md border border-slate-600 bg-slate-800/95 px-1.5 py-0.5 text-xs text-slate-200 whitespace-nowrap shadow-lg"
+          className="absolute left-1/2 -translate-x-1/2 -top-7 z-30 rounded-md border border-darkroom-600 bg-darkroom-800/95 px-1.5 py-0.5 text-xs text-darkroom-200 whitespace-nowrap shadow-lg"
           onClick={(e) => e.stopPropagation()}
         >
           {shortInfo}

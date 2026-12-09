@@ -237,31 +237,31 @@ export default function AIExplainModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="ai-modal-title"
-        className="relative z-10 w-full max-w-2xl max-h-[80vh] overflow-y-auto rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl"
+        className="relative z-10 w-full max-w-2xl max-h-[80vh] overflow-y-auto rounded-2xl border border-darkroom-700 bg-darkroom-900 shadow-2xl"
         tabIndex={-1}
       >
-        <div className="sticky top-0 flex items-center justify-between border-b border-slate-700 bg-slate-900 p-4 z-20">
+        <div className="sticky top-0 flex items-center justify-between border-b border-darkroom-700 bg-darkroom-900 p-4 z-20">
           <div className="flex items-center gap-2">
             <Lightbulb className="h-5 w-5 text-amber-400" />
-            <h3 id="ai-modal-title" className="text-lg font-bold text-slate-100">AI 反应解释</h3>
+            <h3 id="ai-modal-title" className="text-lg font-bold text-darkroom-100">AI 反应解释</h3>
             <span
               className={cn(
                 "rounded px-2 py-0.5 text-xs",
                 fallbackInfo
-                  ? "bg-sky-500/20 text-sky-300"
+                  ? "bg-gold-500/20 text-gold-300"
                   : "bg-amber-500/20 text-amber-400"
               )}
             >
               {fallbackInfo ? "本地资料" : "AI生成"}
             </span>
             {localApiKey && (
-              <span className="rounded bg-emerald-500/20 px-2 py-0.5 text-xs text-emerald-300">
+              <span className="rounded bg-teal-500/20 px-2 py-0.5 text-xs text-teal-300">
                 直连模式
               </span>
             )}
             {!isComplete && hasAnyContent && (
-              <span className="flex items-center gap-1 rounded bg-cyan-500/20 px-2 py-0.5 text-xs text-cyan-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
+              <span className="flex items-center gap-1 rounded bg-gold-500/20 px-2 py-0.5 text-xs text-gold-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-gold-400 animate-pulse" />
                 生成中
               </span>
             )}
@@ -271,8 +271,8 @@ export default function AIExplainModal({
             className={cn(
               "rounded-lg p-2 transition",
               localApiKey
-                ? "text-emerald-400 hover:bg-slate-800"
-                : "text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                ? "text-teal-400 hover:bg-darkroom-800"
+                : "text-darkroom-400 hover:bg-darkroom-800 hover:text-darkroom-200"
             )}
             aria-label={showKeyPanel ? "收起 API Key 设置" : "设置 API Key"}
             title="设置本地 API Key"
@@ -282,7 +282,7 @@ export default function AIExplainModal({
           <button
             ref={closeButtonRef}
             onClick={onClose}
-            className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-slate-200"
+            className="rounded-lg p-2 text-darkroom-400 transition hover:bg-darkroom-800 hover:text-darkroom-200"
             aria-label="关闭 AI 解释"
           >
             <X className="h-5 w-5" />
@@ -290,12 +290,12 @@ export default function AIExplainModal({
         </div>
 
         {showKeyPanel && (
-          <div className="border-b border-slate-800 bg-slate-950/80 p-4">
-            <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-200">
-              <KeyRound className="h-4 w-4 text-emerald-400" />
+          <div className="border-b border-darkroom-800 bg-darkroom-950/80 p-4">
+            <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-darkroom-200">
+              <KeyRound className="h-4 w-4 text-teal-400" />
               自带 API Key（直连模式）
             </div>
-            <p className="mb-3 text-xs leading-relaxed text-slate-500">
+            <p className="mb-3 text-xs leading-relaxed text-darkroom-500">
               密钥只保存在当前浏览器，不会写入代码或上传到服务器。填写后将直连上游接口，可避开共享代理的限流。请仅在可信设备上使用。
             </p>
             <div className="flex flex-wrap gap-2">
@@ -304,7 +304,7 @@ export default function AIExplainModal({
                 value={keyDraft}
                 onChange={(e) => setKeyDraft(e.target.value)}
                 placeholder="粘贴你的 API Key（sk-...）"
-                className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-200 outline-none placeholder:text-slate-600 focus:border-emerald-500"
+                className="min-w-0 flex-1 rounded-lg border border-darkroom-700 bg-darkroom-900 px-3 py-2 text-sm text-darkroom-200 outline-none placeholder:text-darkroom-600 focus:border-teal-500"
               />
               <button
                 onClick={() => {
@@ -314,7 +314,7 @@ export default function AIExplainModal({
                   setShowKeyPanel(false);
                   if (next) handleRetry();
                 }}
-                className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-medium text-slate-900 transition hover:bg-emerald-400"
+                className="rounded-lg bg-teal-500 px-4 py-2 text-sm font-medium text-darkroom-900 transition hover:bg-teal-400"
               >
                 保存并重试
               </button>
@@ -325,7 +325,7 @@ export default function AIExplainModal({
                     setLocalApiKeyState("");
                     setKeyDraft("");
                   }}
-                  className="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-400 transition hover:text-slate-200"
+                  className="rounded-lg border border-darkroom-700 px-3 py-2 text-sm text-darkroom-400 transition hover:text-darkroom-200"
                 >
                   清除
                 </button>
@@ -334,24 +334,24 @@ export default function AIExplainModal({
           </div>
         )}
 
-        <div className="border-b border-slate-800 bg-slate-950/50 p-4">
-          <div className="mb-2 text-xs text-slate-500">化学方程式</div>
-          <div className="font-mono text-xl text-emerald-400">{equation}</div>
+        <div className="border-b border-darkroom-800 bg-darkroom-950/50 p-4">
+          <div className="mb-2 text-xs text-darkroom-500">化学方程式</div>
+          <div className="font-mono text-xl text-teal-400">{equation}</div>
           {ionicEquation && (
             <>
-              <div className="mt-3 mb-1 text-xs text-slate-500">离子方程式</div>
-              <div className="font-mono text-lg text-sky-300">{ionicEquation}</div>
+              <div className="mt-3 mb-1 text-xs text-darkroom-500">离子方程式</div>
+              <div className="font-mono text-lg text-gold-300">{ionicEquation}</div>
             </>
           )}
-          <div className="mt-2 text-sm text-slate-400">
+          <div className="mt-2 text-sm text-darkroom-400">
             {type} · {condition} · 生成 {productName}
           </div>
         </div>
 
         <div className="p-4">
           {loading && !hasAnyContent && (
-            <div className="flex flex-col items-center justify-center py-12 text-slate-400">
-              <Loader2 className="h-8 w-8 animate-spin text-cyan-400" />
+            <div className="flex flex-col items-center justify-center py-12 text-darkroom-400">
+              <Loader2 className="h-8 w-8 animate-spin text-gold-400" />
               <p className="mt-4">AI 正在分析反应原理...</p>
             </div>
           )}
@@ -362,7 +362,7 @@ export default function AIExplainModal({
               <p className="mt-4">{error}</p>
               <button
                 onClick={handleRetry}
-                className="mt-4 rounded-lg bg-slate-700 px-4 py-2 text-sm text-slate-300 transition hover:bg-slate-600"
+                className="mt-4 rounded-lg bg-darkroom-700 px-4 py-2 text-sm text-darkroom-300 transition hover:bg-darkroom-600"
               >
                 重试
               </button>
@@ -370,7 +370,7 @@ export default function AIExplainModal({
           )}
 
           {fallbackInfo && (
-            <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-xs text-sky-300">
+            <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-gold-500/30 bg-gold-500/10 px-3 py-2 text-xs text-gold-300">
               <AlertCircle className="h-3.5 w-3.5 shrink-0" />
               <span>
                 {fallbackInfo.retryAfterSeconds
@@ -379,7 +379,7 @@ export default function AIExplainModal({
               </span>
               <button
                 onClick={handleRetry}
-                className="ml-auto rounded bg-sky-500/20 px-2 py-0.5 text-sky-200 transition hover:bg-sky-500/30"
+                className="ml-auto rounded bg-gold-500/20 px-2 py-0.5 text-gold-200 transition hover:bg-gold-500/30"
               >
                 重试 AI
               </button>
@@ -396,7 +396,7 @@ export default function AIExplainModal({
                 isStreaming={currentKey === "principle"}
               />
 
-              <div className="border-t border-slate-700" />
+              <div className="border-t border-darkroom-700" />
 
               <ExplanationSection
                 icon={<Factory className="h-4 w-4" />}
@@ -406,7 +406,7 @@ export default function AIExplainModal({
                 isStreaming={currentKey === "application"}
               />
 
-              <div className="border-t border-slate-700" />
+              <div className="border-t border-darkroom-700" />
 
               <ExplanationSection
                 icon={<Shield className="h-4 w-4" />}
@@ -416,7 +416,7 @@ export default function AIExplainModal({
                 isStreaming={currentKey === "safety"}
               />
 
-              <div className="border-t border-slate-700" />
+              <div className="border-t border-darkroom-700" />
 
               {(explanation.extension || currentKey === "extension") && (
                 <ExplanationSection
@@ -442,10 +442,10 @@ export default function AIExplainModal({
 }
 
 const sectionColorMap = {
-  cyan: "text-cyan-400",
-  emerald: "text-emerald-400",
+  cyan: "text-gold-400",
+  emerald: "text-teal-400",
   orange: "text-orange-400",
-  purple: "text-purple-400",
+  purple: "text-plum-400",
 };
 
 function ExplanationSection({
@@ -470,7 +470,7 @@ function ExplanationSection({
           {icon}
           {title}
         </div>
-        <p className="mt-2 text-sm text-slate-500 italic">等待生成中...</p>
+        <p className="mt-2 text-sm text-darkroom-500 italic">等待生成中...</p>
       </div>
     );
   }
@@ -484,7 +484,7 @@ function ExplanationSection({
           <span className="ml-1 inline-block h-3 w-0.5 bg-current animate-pulse" />
         )}
       </div>
-      <p className="mt-2 text-sm text-slate-300 leading-relaxed whitespace-pre-wrap text-justify">
+      <p className="mt-2 text-sm text-darkroom-300 leading-relaxed whitespace-pre-wrap text-justify">
         {content}
         {isStreaming && <span className="inline-block w-0.5 h-4 bg-current ml-0.5 align-middle animate-pulse" />}
       </p>

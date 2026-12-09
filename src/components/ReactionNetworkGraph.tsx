@@ -319,19 +319,19 @@ export default function ReactionNetworkGraph({
   if (!isOpen || !reaction) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur">
+    <div className="fixed inset-0 z-50 bg-darkroom-950/95 backdrop-blur">
       <div className="flex h-full flex-col">
-        <div className="flex flex-col border-b border-slate-800 px-4 py-3">
+        <div className="flex flex-col border-b border-darkroom-800 px-4 py-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Network className="h-5 w-5 text-fuchsia-400" />
-              <h2 className="text-base font-bold text-slate-100">反应网络图</h2>
-              <span className="text-xs text-slate-500">
+              <Network className="h-5 w-5 text-accent-400" />
+              <h2 className="text-base font-bold text-darkroom-100">反应网络图</h2>
+              <span className="text-xs text-darkroom-500">
                 {nodes.length}节点 · {edges.length}连线
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="hidden items-center gap-2 text-xs text-slate-500 sm:flex">
+              <div className="hidden items-center gap-2 text-xs text-darkroom-500 sm:flex">
                 <ZoomIn className="h-3 w-3" />
                 <span>滚轮缩放</span>
                 <Maximize2 className="ml-2 h-3 w-3" />
@@ -339,7 +339,7 @@ export default function ReactionNetworkGraph({
               </div>
               <button
                 onClick={onClose}
-                className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-slate-200"
+                className="rounded-lg p-1.5 text-darkroom-400 transition hover:bg-darkroom-800 hover:text-darkroom-200"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -365,20 +365,20 @@ export default function ReactionNetworkGraph({
             colorMode="dark"
             proOptions={{ hideAttribution: true }}
           >
-            <Background color="#1e293b" gap={20} size={1} />
+            <Background color="#473a2b" gap={20} size={1} />
             <Controls
-              className="!border-slate-700 !bg-slate-900"
+              className="!border-darkroom-700 !bg-darkroom-900"
               position="bottom-right"
             />
 
           </ReactFlow>
 
-          <div className="absolute left-3 top-3 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-2 backdrop-blur max-w-[calc(100%-24px)]">
+          <div className="absolute left-3 top-3 rounded-lg border border-darkroom-700 bg-darkroom-900/90 px-2.5 py-2 backdrop-blur max-w-[calc(100%-24px)]">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-medium text-slate-300">{currentProductName}</span>
-              <span className="text-xs text-slate-400">{currentEquation}</span>
+              <span className="text-xs font-medium text-darkroom-300">{currentProductName}</span>
+              <span className="text-xs text-darkroom-400">{currentEquation}</span>
             </div>
-            <div className="mt-1 text-xs text-slate-400 leading-relaxed">
+            <div className="mt-1 text-xs text-darkroom-400 leading-relaxed">
               {currentDescription.replace(/。$/, "") || "点击化合物节点向左扩展前驱反应 · 点击连线查看 AI 解释"}
             </div>
           </div>

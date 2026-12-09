@@ -9,12 +9,12 @@ function UpdateBanner() {
   if (!hasUpdate) return null;
 
   return (
-    <div className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full border border-emerald-600/50 bg-emerald-900/95 px-4 py-2 text-sm text-emerald-200 shadow-lg backdrop-blur">
+    <div className="fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 border border-teal bg-sheet px-4 py-2.5 text-sm text-ink shadow-paper2">
       <span>发现新版本 v{newVersion}</span>
       <button
         type="button"
         onClick={refresh}
-        className="flex items-center gap-1 rounded-full bg-emerald-500 px-3 py-1 text-xs font-medium text-white transition hover:bg-emerald-400"
+        className="flex min-h-[32px] items-center gap-1 rounded-sm bg-teal px-3 text-xs font-semibold text-darkroom-950 transition hover:bg-teal-300"
       >
         <RefreshCw className="h-3 w-3" />
         立即更新
