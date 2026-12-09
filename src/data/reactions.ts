@@ -933,7 +933,9 @@ export const COMPOUND_NAMES: Record<string, string> = (() => {
     "Ni²⁺": "镍离子",
     "Ni(C₄H₇N₂O₂)₂": "丁二肟镍",
     "NH₄⁺": "铵根离子",
-    "Na₃[AlF₆]": "六氟合铝酸钠（冰晶石）"
+    "Na₃[AlF₆]": "六氟合铝酸钠（冰晶石）",
+    "O₃": "臭氧",
+    "MnO": "氧化锰(Ⅱ)"
   };
   return { ...map, ...extras };
 })();
