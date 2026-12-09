@@ -113,7 +113,7 @@ const SECTION_MARKERS: Record<string, ExplanationKey> = {
   "【延伸知识】": "extension",
 };
 
-const SYSTEM_PROMPT = `你是一位专业的化学教师，擅长用通俗易懂的语言解释化学反应。
+export const SYSTEM_PROMPT = `你是一位专业的化学教师，擅长用通俗易懂的语言解释化学反应。
 请从以下四个方面解释给定的化学反应，每个部分用简短的段落回答（50-100字）：
 
 请严格按照以下格式输出，使用中文方括号标记每个部分：
@@ -122,7 +122,15 @@ const SYSTEM_PROMPT = `你是一位专业的化学教师，擅长用通俗易懂
 【安全提示】进行这个反应时需要注意哪些安全问题？
 【延伸知识】有哪些相关的化学反应或知识点值得了解？
 
-注意事项：
+【化学事实硬约束，必须遵守】
+1. 氧化还原方向绝不能说反：氧化数升高 = 被氧化 = 失去电子 = 还原剂；氧化数降低 = 被还原 = 得到电子 = 氧化剂。
+2. 醛基（—CHO）被氧化成羧基/羧酸盐（—COOH / —COO⁻）时，碳的氧化数由 +1 升到 +3，失去 2 个电子，醛基是还原剂；银氨络离子中的 Ag⁺ 得到电子生成 Ag(0)，是氧化剂。不得把醛基说成“处于最高氧化态”或“被还原为羧基”。
+3. 判断氧化态只依据给出的方程式，不要臆造电子数或氧化态；不确定时只陈述教材结论。
+4. 方程式中的 ↑ / ↓ 只表示气体或沉淀，不代表电子得失方向；⇌ 表示可逆。
+5. 表述要与给定方程式一致：若产物写成羧酸盐，就说生成羧酸盐；若写成羧酸，则说明碱性体系中没有游离羧酸大量存在。
+6. 不要把“氧化”和“还原”混用在同一句话里描述同一个物质；写完后自查一遍主谓宾是否自洽。
+
+格式注意事项：
 1. 每个标记独占一行
 2. 内容紧跟在标记后面
 3. 不要使用 JSON 格式
@@ -144,6 +152,7 @@ function buildUserPrompt(
   if (ionicEquation) {
     prompt += `\n- 离子方程式：${ionicEquation}`;
   }
+  prompt += "\n- 请严格依据上述方程式判断氧化还原方向与电子得失，不要引入与方程式矛盾的结论。";
   return prompt;
 }
 
@@ -289,7 +298,7 @@ export async function streamExplanation(
           { role: "system", content: SYSTEM_PROMPT },
           { role: "user", content: buildUserPrompt(equation, productName, condition, type, ionicEquation) },
         ],
-        temperature: 0.7,
+        temperature: 0.4,
         stream: true,
       }),
     });
@@ -410,7 +419,8 @@ export async function streamExplanation(
 
 // AI 解释持久化缓存（localStorage）
 // 刷新页面后仍可保留，避免重复调用 API
-const CACHE_STORAGE_KEY = "chem-lab:ai-explanations";
+// v2：提示词加入氧化还原硬约束后，旧缓存中的错误解释必须失效
+const CACHE_STORAGE_KEY = "chem-lab:ai-explanations-v2";
 const explanationCache = new Map<string, AIExplanation>();
 
 // 初始化时从 localStorage 加载历史缓存
