@@ -503,6 +503,7 @@ export const COMPOUND_NAMES: Record<string, string> = (() => {
     "nH₂O": "水",
     "CH₂OH(CHOH)₄CHO": "葡萄糖",
     "CH₂OH(CHOH)₄COOH": "葡萄糖酸",
+    "CH₂OH(CHOH)₄COONH₄": "葡萄糖酸铵",
     "(C₆H₁₀O₅)ₙ": "淀粉",
     "(C₁₇H₃₅COO)₃C₃H₅": "硬脂酸甘油酯",
     "C₃H₅(OH)₃": "丙三醇",
