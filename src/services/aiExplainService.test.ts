@@ -17,4 +17,9 @@ describe("AI 解释提示词的化学事实约束", () => {
     expect(SYSTEM_PROMPT).toContain("Ag⁺ 得到电子");
     expect(SYSTEM_PROMPT).toContain("Ag(0)");
   });
+
+  it("禁止杜撰反应名称和术语", () => {
+    expect(SYSTEM_PROMPT).toContain("不要杜撰人名反应");
+    expect(SYSTEM_PROMPT).toContain("制镜、保温瓶镀银");
+  });
 });
