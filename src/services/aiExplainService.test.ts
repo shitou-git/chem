@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SYSTEM_PROMPT } from "./aiExplainService";
+import { SYSTEM_PROMPT, stripLeakedBanSection } from "./aiExplainService";
 
 describe("AI 解释提示词的化学事实约束", () => {
   it("明确氧化还原方向与电子得失", () => {
@@ -41,5 +41,33 @@ describe("AI 解释提示词的化学事实约束", () => {
     expect(SYSTEM_PROMPT).toContain("不得把消耗某物质的反应说成制取该物质");
     expect(SYSTEM_PROMPT).toContain("不是工业制氢方法");
     expect(SYSTEM_PROMPT).toContain("氧炔焰是乙炔燃烧");
+  });
+
+  it("在工业应用段落前设置绝对禁止指令", () => {
+    expect(SYSTEM_PROMPT).toContain("【绝对禁止】：禁止将“消耗某物质的反应”说成是“制备该物质的方法”");
+    expect(SYSTEM_PROMPT).toContain("严禁说“氢气燃烧是制取氢气的方法”");
+    expect(SYSTEM_PROMPT).toContain("严禁说“碳燃烧是制取碳的方法”");
+    expect(SYSTEM_PROMPT).toContain("只能写其作为能源（如燃料、电池）或焊接等应用");
+    // 必须紧跟在工业应用标记之后，确保模型在生成该段落时看到
+    const appIdx = SYSTEM_PROMPT.indexOf("【工业应用】");
+    const banIdx = SYSTEM_PROMPT.indexOf("【绝对禁止】");
+    const safetyIdx = SYSTEM_PROMPT.indexOf("【安全提示】");
+    expect(banIdx).toBeGreaterThan(appIdx);
+    expect(banIdx).toBeLessThan(safetyIdx);
+    expect(SYSTEM_PROMPT).toContain("绝对不要作为输出章节原样打印出来");
+  });
+});
+
+describe("流式解析时剔除误输出的禁止指令", () => {
+  it("把夹在工业应用与安全提示之间的【绝对禁止】段落删掉", () => {
+    const raw =
+      "【工业应用】氢氧燃料电池发电。\n【绝对禁止】严禁说氢气燃烧是制取氢气的方法。\n【安全提示】注意防爆。";
+    const cleaned = stripLeakedBanSection(raw);
+    expect(cleaned).toBe("【工业应用】氢氧燃料电池发电。\n【安全提示】注意防爆。");
+  });
+
+  it("没有误输出时保持原文不变", () => {
+    const raw = "【工业应用】火箭推进。\n【安全提示】通风。";
+    expect(stripLeakedBanSection(raw)).toBe(raw);
   });
 });
