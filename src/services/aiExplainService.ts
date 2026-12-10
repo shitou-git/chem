@@ -119,6 +119,7 @@ export const SYSTEM_PROMPT = `你是一位专业的化学教师，擅长用通�
 请严格按照以下格式输出，使用中文方括号标记每个部分：
 【反应原理】为什么这些物质能发生反应？从化学键、电子转移、能量变化等角度简要说明。
 【工业应用】这个反应在工业生产或日常生活中有什么实际用途？
+【绝对禁止】：禁止将“消耗某物质的反应”说成是“制备该物质的方法”。例如：严禁说“氢气燃烧是制取氢气的方法”，严禁说“碳燃烧是制取碳的方法”。如果是燃烧反应，只能写其作为能源（如燃料、电池）或焊接等应用。
 【安全提示】进行这个反应时需要注意哪些安全问题？
 【延伸知识】有哪些相关的化学反应或知识点值得了解？
 
@@ -140,7 +141,8 @@ export const SYSTEM_PROMPT = `你是一位专业的化学教师，擅长用通�
 2. 内容紧跟在标记后面
 3. 不要使用 JSON 格式
 4. 不要添加额外的引言或结语
-5. 按顺序输出四个部分`;
+5. 按顺序输出四个部分
+6. 【绝对禁止】这一段是给你内部遵守的规则，绝对不要作为输出章节原样打印出来`;
 
 function buildUserPrompt(
   equation: string,
@@ -161,15 +163,29 @@ function buildUserPrompt(
   return prompt;
 }
 
+/** 模型偶尔会把【绝对禁止】当成输出章节原样打印，这里在解析前剔除，避免污染展示内容 */
+export function stripLeakedBanSection(text: string): string {
+  const marker = "【绝对禁止】";
+  const start = text.indexOf(marker);
+  if (start === -1) return text;
+  let end = text.length;
+  for (const known of Object.keys(SECTION_MARKERS)) {
+    const idx = text.indexOf(known, start + marker.length);
+    if (idx !== -1 && idx < end) end = idx;
+  }
+  return text.slice(0, start) + text.slice(end);
+}
+
 function parseStreamContent(
   fullText: string
 ): { partial: Partial<AIExplanation>; currentKey: ExplanationKey | null } {
   const result: Partial<AIExplanation> = {};
+  const content = stripLeakedBanSection(fullText);
 
   // 找到所有标记的位置
   const foundMarkers: { key: ExplanationKey; start: number; end: number }[] = [];
   for (const [marker, key] of Object.entries(SECTION_MARKERS)) {
-    const idx = fullText.indexOf(marker);
+    const idx = content.indexOf(marker);
     if (idx !== -1) {
       foundMarkers.push({ key, start: idx, end: idx + marker.length });
     }
@@ -185,8 +201,8 @@ function parseStreamContent(
   for (let i = 0; i < foundMarkers.length; i++) {
     const current = foundMarkers[i];
     const next = foundMarkers[i + 1];
-    const contentEnd = next ? next.start : fullText.length;
-    result[current.key] = fullText.slice(current.end, contentEnd).trim();
+    const contentEnd = next ? next.start : content.length;
+    result[current.key] = content.slice(current.end, contentEnd).trim();
   }
 
   // 当前正在生成的段落是最后一个找到的标记
