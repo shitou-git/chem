@@ -12,6 +12,21 @@ import {
   resolveSubstanceFormulas,
 } from "@/data/reactions";
 
+describe("reaction phenomenon data", () => {
+  it("每条反应都有非空实验现象", () => {
+    expect(REACTIONS.length).toBe(561);
+    for (const reaction of REACTIONS) {
+      expect(reaction.phenomenon.trim().length, `${reaction.id} 缺少实验现象`).toBeGreaterThan(4);
+    }
+  });
+
+  it("碳酸钙沉淀反应包含可观察表述", () => {
+    const reaction = REACTIONS.find((r) => r.id === "double-na2co3-cacl2");
+    expect(reaction?.phenomenon).toContain("白色沉淀");
+    expect(reaction?.phenomenon).toContain("澄清变浑浊");
+  });
+});
+
 describe("findReactiveSymbols", () => {
   it("should return empty array when no elements selected", () => {
     expect(findReactiveSymbols([])).toEqual([]);

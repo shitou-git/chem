@@ -382,7 +382,7 @@ export default function ReactionNetworkGraph({
               <span className="text-xs text-darkroom-400">{currentEquation}</span>
             </div>
             <div className="mt-1 text-xs text-darkroom-400 leading-relaxed">
-              {currentDescription.replace(/。$/, "") || "点击化合物节点向左扩展前驱反应 · 点击连线查看 AI 解释"}
+              {currentDescription.replace(/。$/, "") || "点击化合物节点向左扩展前驱反应 · 点击连线查看反应解释"}
             </div>
           </div>
         </div>

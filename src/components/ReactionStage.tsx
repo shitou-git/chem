@@ -212,7 +212,7 @@ export default function ReactionStage() {
                       className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-sm border border-accent/40 bg-accent-soft px-2 text-xs font-semibold text-accent transition hover:bg-accent hover:text-white sm:text-sm"
                     >
                       <Sparkles className="h-4 w-4" />
-                      AI 解释
+                      反应解释
                     </button>
                   </div>
 

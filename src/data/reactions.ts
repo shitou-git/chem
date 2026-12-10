@@ -49,7 +49,7 @@ const ChemicalReactionSchema = z.object({
   description: z.string().min(1),
   ionicEquation: z.string().min(1).optional(),
   ionicReactants: z.array(z.string().min(1)).optional(),
-  phenomenon: z.string().min(1).optional(),
+  phenomenon: z.string().min(1),
   industrialUse: z.string().min(1).optional(),
   dailyLife: z.string().min(1).optional(),
   enthalpy: z.string().min(1).optional(),
