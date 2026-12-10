@@ -36,4 +36,10 @@ describe("AI 解释提示词的化学事实约束", () => {
   it("禁止套用无关反应的现象", () => {
     expect(SYSTEM_PROMPT).toContain("不要把无关反应的现象套到当前反应上");
   });
+
+  it("禁止把消耗某物质的反应说成制取该物质", () => {
+    expect(SYSTEM_PROMPT).toContain("不得把消耗某物质的反应说成制取该物质");
+    expect(SYSTEM_PROMPT).toContain("不是工业制氢方法");
+    expect(SYSTEM_PROMPT).toContain("氧炔焰是乙炔燃烧");
+  });
 });
