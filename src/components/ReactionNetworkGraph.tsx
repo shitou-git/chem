@@ -28,6 +28,7 @@ import {
   parseEquationRightWithCoef,
   extractPrecipitateInfo,
 } from "@/data/reactionGraph";
+import { getExplanationById } from "@/services/aiExplainService";
 import { REACTIONS } from "@/data/reactions";
 import AIExplainModal from "./AIExplainModal";
 
@@ -73,6 +74,7 @@ export default function ReactionNetworkGraph({
     condition: string;
     type: string;
     ionicEquation?: string;
+    explanation?: ReturnType<typeof getExplanationById>;
   } | null>(null);
 
   const [expandedFormulas, setExpandedFormulas] = useState<Set<string>>(new Set());
@@ -311,6 +313,7 @@ export default function ReactionNetworkGraph({
         condition: edge.data.condition,
         type: edge.data.reactionType,
         ionicEquation: edge.data.ionicEquation,
+        explanation: getExplanationById(edge.data.reactionId),
       });
     },
     []
@@ -394,6 +397,7 @@ export default function ReactionNetworkGraph({
           condition={aiModalData.condition}
           type={aiModalData.type}
           ionicEquation={aiModalData.ionicEquation}
+          explanation={aiModalData.explanation}
         />
       )}
 

@@ -159,7 +159,7 @@ describe("ionic equation support", () => {
   it("should have correct ionic equation for BaSO4 precipitation", () => {
     const reaction = REACTIONS.find((r) => r.id === "double-bacl2-na2so4");
     expect(reaction).toBeDefined();
-    expect(reaction?.ionicEquation).toBe("Ba²⁺ + SO₄²⁻ → BaSO₄");
+    expect(reaction?.ionicEquation).toBe("Ba²⁺ + SO₄²⁻ → BaSO₄↓");
   });
 
   it("should have correct ionic equation for neutralization", () => {

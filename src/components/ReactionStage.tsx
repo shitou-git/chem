@@ -246,6 +246,7 @@ export default function ReactionStage() {
           condition={aiModalReaction.condition}
           type={aiModalReaction.type ?? "化合"}
           ionicEquation={aiModalReaction.ionicEquation}
+          explanation={aiModalReaction.explanation}
         />
       )}
 

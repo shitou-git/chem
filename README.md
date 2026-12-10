@@ -16,13 +16,12 @@
 - 标注反应类型（化合、分解、置换、复分解等）和反应条件
 - 内置 400+ 条化学反应数据，覆盖中学化学常见反应
 
-### AI 智能解释
+### 反应解释
 
-- 点击反应可唤起 AI 解释弹窗，流式输出详细解读
-- 内容涵盖反应原理、工业应用、安全提示、延伸知识
+- 点击反应可唤起解释弹窗，内容涵盖反应原理、工业应用、安全提示、延伸知识
+- 全部四段文本来自内置 `reactions.json` 的 `explanation` 字段，已人工逐条核对
+- 不调用任何 AI 接口、不依赖网络、不需要 API Key——内容可控、可逐条排查、无模型幻觉
 - 帮助学生理解反应背后的逻辑，而非死记方程式
-- 上游限流或不可用时自动展示内置反应资料，并提示稍后重试
-- 可在弹窗中填写自己的 API Key，仅保存在本机浏览器并直连上游，绕开共享代理限流
 
 ### 双模式探索
 
@@ -57,36 +56,15 @@
 - 适配桌面端鼠标操作和移动端触摸操作
 - 布局自动适应不同屏幕尺寸
 
-## AI 服务配置与限流说明
+## 反应解释数据说明
 
-前端默认请求 `https://api.chatlz.dpdns.org`，由 `worker/api01-worker.js` 转发到上游模型服务。
+解释弹窗的四段内容全部来自 `src/data/reactions.json` 中每条反应的 `explanation` 字段：
 
-Worker 采用 ES module 格式（`worker/api01-worker.js`），双通道工作：主通道走 Agnes，429 限流时自动降级到 Cloudflare Workers AI。在 Cloudflare Dashboard → Worker → 设置 → 变量与绑定 中配置：
+- `principle`（反应原理）、`application`（工业应用）、`safety`（安全提示）、`extension`（延伸知识）
+- 561 条反应全部配齐四段，文本已人工逐条核对，追求化学事实准确、无 AI 幻觉
+- 修改解释只需编辑对应反应的 `explanation` 字段并重新构建，前端通过 `getExplanation()` / `getExplanationById()` 本地读取，不经过任何网络请求
 
-- `API_KEY`（机密）：Agnes 上游 API Key，主通道使用
-- `AI`（Workers AI 绑定，绑定名必须为 `AI`）：**免密兜底通道**，无需 Token / 账号 ID，主通道限流时自动接管
-- `AI_CACHE`（可选 KV 命名空间）：缓存相同问题的回答，显著降低调用量
-- `UPSTREAM_API`（可选变量）：自定义上游地址，默认 `https://apihub.agnes-ai.com/v1/chat/completions`
-
-> 只要配置了 `AI` 绑定，即使 `API_KEY` 失效或 Agnes 持续限流，AI 解释也能通过 Workers AI 正常生成，无需用户填 Key。
-
-前端可选环境变量：
-
-- `VITE_AGNES_API_URL`：自定义代理地址
-- `VITE_AGNES_MODEL`：自定义模型名，默认 `agnes-3.0-flash`（`agnes-2.0-flash` 已不可用）
-
-> 安全提示：请不要把 API Key 写进前端代码或提交到仓库。前端代码是公开可读的，哈希也不能保护密钥——浏览器必须发送真实 Key 才能调用接口，任何人都可从网络请求中拿到它。
->
-> 如果共享代理被限流，可点击 AI 解释弹窗右上角的钥匙图标，填入自己的 API Key。该 Key 只保存在当前浏览器的 localStorage，不会进入代码或上传；应用会直连上游接口。请仅在可信设备上使用，并随时点击「清除」删除本地密钥。
-
-### 出现 `429 - error code: 1015` 怎么办
-
-这是上游服务的 Cloudflare 限流，不是前端代码错误：
-
-1. 等待响应头 `Retry-After` 指定的时间后再试（通常是几分钟）。
-2. 为 Worker 绑定 KV 缓存，避免重复问题反复打到上游。
-3. 如果持续出现，说明共享 API Key / 出口 IP 被上游限流，需要更换上游服务或提高配额。
-4. 应用本身会自动降级到内置资料库，弹窗仍可正常显示解释内容。
+> `worker/api01-worker.js` 为早期 AI 解释方案的遗留文件，当前前端已不再调用；保留仅作历史参考。
 
 ## 许可证
 

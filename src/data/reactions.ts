@@ -30,6 +30,14 @@ const ReactionTypeEnum = z.enum([
   "其他",
 ]);
 
+/** 输出面板四段静态解释（已人工核对，直接读 JSON，不经过 AI） */
+const ExplanationSchema = z.object({
+  principle: z.string().min(1),
+  application: z.string().min(1),
+  safety: z.string().min(1),
+  extension: z.string().min(1),
+});
+
 const ChemicalReactionSchema = z.object({
   id: z.string().min(1),
   type: ReactionTypeEnum.optional(),
@@ -47,6 +55,7 @@ const ChemicalReactionSchema = z.object({
   enthalpy: z.string().min(1).optional(),
   safety: z.string().min(1).optional(),
   relatedReactions: z.array(z.string().min(1)).optional(),
+  explanation: ExplanationSchema,
 });
 
 export type ChemicalReaction = z.infer<typeof ChemicalReactionSchema>;
