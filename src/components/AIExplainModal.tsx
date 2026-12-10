@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { X, Lightbulb, Factory, Shield, BookOpen, Database } from "lucide-react";
+import { X, Lightbulb, Factory, Shield, BookOpen, Database, FlaskConical } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface AIExplainModalProps {
@@ -10,6 +10,8 @@ interface AIExplainModalProps {
   condition: string;
   type: string;
   ionicEquation?: string;
+  /** 实验现象（来自 reaction.phenomenon） */
+  phenomenon?: string;
   /** 已人工核对的静态四段解释 */
   explanation?: {
     principle: string;
@@ -27,6 +29,7 @@ export default function AIExplainModal({
   condition,
   type,
   ionicEquation,
+  phenomenon,
   explanation,
 }: AIExplainModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
@@ -122,6 +125,17 @@ export default function AIExplainModal({
         <div className="p-4">
           {explanation ? (
             <div className="space-y-0">
+              {phenomenon && (
+                <>
+                  <ExplanationSection
+                    icon={<FlaskConical className="h-4 w-4" />}
+                    title="实验现象"
+                    content={phenomenon}
+                    color="sky"
+                  />
+                  <div className="border-t border-darkroom-700" />
+                </>
+              )}
               <ExplanationSection
                 icon={<Lightbulb className="h-4 w-4" />}
                 title="反应原理"
@@ -165,6 +179,7 @@ export default function AIExplainModal({
 }
 
 const sectionColorMap = {
+  sky: "text-sky-400",
   cyan: "text-gold-400",
   emerald: "text-teal-400",
   orange: "text-orange-400",
@@ -180,7 +195,7 @@ function ExplanationSection({
   icon: React.ReactNode;
   title: string;
   content: string;
-  color: "cyan" | "emerald" | "orange" | "purple";
+  color: "sky" | "cyan" | "emerald" | "orange" | "purple";
 }) {
   return (
     <div className="py-4">

@@ -74,6 +74,7 @@ export default function ReactionNetworkGraph({
     condition: string;
     type: string;
     ionicEquation?: string;
+    phenomenon?: string;
     explanation?: ReturnType<typeof getExplanationById>;
   } | null>(null);
 
@@ -306,14 +307,17 @@ export default function ReactionNetworkGraph({
 
   const handleEdgeClick = useCallback(
     (_: React.MouseEvent, edge: Edge<EdgeData>) => {
-      if (!edge.data) return;
+      const data = edge.data;
+      if (!data) return;
+      const targetReaction = REACTIONS.find((r) => r.id === data.reactionId);
       setAiModalData({
-        equation: edge.data.equation,
-        productName: edge.data.productName,
-        condition: edge.data.condition,
-        type: edge.data.reactionType,
-        ionicEquation: edge.data.ionicEquation,
-        explanation: getExplanationById(edge.data.reactionId),
+        equation: data.equation,
+        productName: data.productName,
+        condition: data.condition,
+        type: data.reactionType,
+        ionicEquation: data.ionicEquation,
+        phenomenon: targetReaction?.phenomenon,
+        explanation: getExplanationById(data.reactionId),
       });
     },
     []
@@ -397,6 +401,7 @@ export default function ReactionNetworkGraph({
           condition={aiModalData.condition}
           type={aiModalData.type}
           ionicEquation={aiModalData.ionicEquation}
+          phenomenon={aiModalData.phenomenon}
           explanation={aiModalData.explanation}
         />
       )}
