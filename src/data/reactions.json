@@ -15283,5 +15283,326 @@
       "safety": "氢气易燃易爆，加热加压操作须严格防爆、检查设备密封性。",
       "extension": "氢化提高饱和度和熔点；但不完全氢化会产生反式脂肪酸，过量摄入有害健康，因此食品工业倾向完全氢化或分提工艺。油脂氢化既是加成反应也是还原反应。"
     }
+  },
+  {
+    "id": "phenol-naoh",
+    "type": "复分解",
+    "reactants": [
+      "C",
+      "H",
+      "O",
+      "Na"
+    ],
+    "product": "C₆H₅ONa + H₂O",
+    "productName": "苯酚钠和水",
+    "equation": "C₆H₅OH + NaOH → C₆H₅ONa + H₂O",
+    "condition": "常温",
+    "ionicEquation": "C₆H₅OH + OH⁻ → C₆H₅O⁻ + H₂O",
+    "description": "苯酚具有弱酸性（俗称石炭酸），能与氢氧化钠发生中和反应生成可溶的苯酚钠。",
+    "phenomenon": "常温下苯酚在水中溶解度不大而呈浑浊，加入 NaOH 溶液后浑浊消失，溶液变澄清。",
+    "safety": "苯酚有毒且有强腐蚀性，沾到皮肤应立即用酒精擦洗，再用水冲洗；勿用热水（会加速吸收）。",
+    "relatedReactions": [
+      "c6h5oh-br2-c6h3br3oh"
+    ],
+    "explanation": {
+      "principle": "苯酚羟基受苯环影响，O—H 键极性增强，能部分电离出 H⁺ 而显弱酸性；与强碱 NaOH 发生中和，生成易溶于水的苯酚钠。离子方程式为 C₆H₅OH + OH⁻ → C₆H₅O⁻ + H₂O。",
+      "application": "工业与实验室用 NaOH 溶液洗涤沾有苯酚的试管或设备；含酚废水可用碱液吸收处理。",
+      "safety": "苯酚有毒且有强腐蚀性，沾到皮肤应立即用酒精擦洗，再用水冲洗；勿用热水（会加速吸收）。",
+      "extension": "苯酚酸性很弱（pKa≈10），比碳酸（pKa≈6.4）弱，因此苯酚钠中加入 CO₂ 可析出苯酚，但苯酚不能与 NaHCO₃ 反应放出 CO₂——这是判断酸性强弱的核心依据。苯酚酸性又强于水和醇，故能与 NaOH 反应而乙醇不能。"
+    }
+  },
+  {
+    "id": "phenol-na-co2-h2o",
+    "type": "复分解",
+    "reactants": [
+      "C",
+      "H",
+      "O",
+      "Na"
+    ],
+    "product": "C₆H₅OH↓ + NaHCO₃",
+    "productName": "苯酚和碳酸氢钠",
+    "equation": "C₆H₅ONa + CO₂ + H₂O → C₆H₅OH↓ + NaHCO₃",
+    "condition": "常温",
+    "ionicEquation": "C₆H₅O⁻ + CO₂ + H₂O → C₆H₅OH + HCO₃⁻",
+    "description": "向苯酚钠溶液中通入二氧化碳，生成溶解度较小的苯酚（使溶液变浑浊）和碳酸氢钠。",
+    "phenomenon": "澄清的苯酚钠溶液通入 CO₂ 后逐渐变浑浊，析出苯酚（常温下苯酚在水中溶解度不大）。",
+    "safety": "苯酚有毒、有腐蚀性；通入 CO₂ 注意通风，避免压强过大。",
+    "relatedReactions": [
+      "co2-h2o-h2co3"
+    ],
+    "explanation": {
+      "principle": "碳酸酸性强于苯酚（H₂CO₃ pKa₁≈6.4 < C₆H₅OH pKa≈10），故 CO₂ + H₂O（碳酸）能把苯酚从其钠盐中\"赶\"出来，属于\"较强酸制较弱酸\"。离子方程式：C₆H₅O⁻ + CO₂ + H₂O → C₆H₅OH + HCO₃⁻。",
+      "application": "证明酸性强弱顺序 H₂CO₃ > C₆H₅OH > HCO₃⁻ 的经典实验；也解释苯酚钠溶液不能长期暴露在空气中。",
+      "safety": "苯酚有毒、有腐蚀性；通入 CO₂ 注意通风，避免压强过大。",
+      "extension": "极高频易错点：无论 CO₂ 是否过量，产物都只写 NaHCO₃，不写 Na₂CO₃——因为苯酚酸性强于 HCO₃⁻，若生成 CO₃²⁻ 会立即与苯酚继续反应生成 HCO₃⁻。这与\"CO₂ 通入 NaOH\"因过量与否产物不同形成对比。"
+    }
+  },
+  {
+    "id": "phenol-na",
+    "type": "置换",
+    "reactants": [
+      "C",
+      "H",
+      "O",
+      "Na"
+    ],
+    "product": "C₆H₅ONa + H₂↑",
+    "productName": "苯酚钠和氢气",
+    "equation": "2C₆H₅OH + 2Na → 2C₆H₅ONa + H₂↑",
+    "condition": "常温",
+    "description": "苯酚羟基上的氢具有一定活性，能与金属钠反应放出氢气，生成苯酚钠。",
+    "phenomenon": "金属钠浮在熔化的苯酚中，表面产生气泡（氢气），钠逐渐溶解消失。",
+    "safety": "金属钠遇水剧烈反应，须在无水条件下操作，取用后剩余钠放回原瓶；氢气易燃，远离明火。",
+    "relatedReactions": [],
+    "explanation": {
+      "principle": "苯酚羟基的 O—H 键因苯环的吸电子作用而极性增强，羟基氢比醇羟基氢更活泼，能被金属钠置换生成苯酚钠并放出 H₂。2 mol 苯酚提供 2 mol 活泼氢，生成 1 mol H₂。",
+      "application": "说明苯酚羟基氢的活性强于乙醇（苯酚能与 NaOH 反应而乙醇不能），体现苯环对羟基的影响。",
+      "safety": "金属钠遇水剧烈反应，须在无水条件下操作，取用后剩余钠放回原瓶；氢气易燃，远离明火。",
+      "extension": "苯酚、水、乙醇与钠反应的剧烈程度：水 > 苯酚 > 乙醇，反映羟基氢活性顺序。苯酚虽能与钠反应，但酸性仍比碳酸弱，不能使指示剂变色明显，也不能与 NaHCO₃ 反应。"
+    }
+  },
+  {
+    "id": "phenol-fecl3",
+    "type": "其他",
+    "reactants": [
+      "C",
+      "H",
+      "O",
+      "Fe"
+    ],
+    "product": "[Fe(C₆H₅O)₆]³⁻ + H⁺",
+    "productName": "六苯氧合铁(III)配离子（紫色）",
+    "equation": "6C₆H₅OH + Fe³⁺ ⇌ [Fe(C₆H₅O)₆]³⁻ + 6H⁺",
+    "condition": "常温，中性 FeCl₃ 溶液",
+    "description": "苯酚与 Fe³⁺ 形成紫色的配合离子，是检验苯酚（酚类）的特征显色反应。",
+    "phenomenon": "苯酚稀溶液中滴入几滴 FeCl₃ 溶液，溶液立即显紫色。",
+    "safety": "苯酚与 FeCl₃ 均有腐蚀性，操作戴护目镜和手套；废液按规定回收。",
+    "relatedReactions": [
+      "c6h5oh-br2-c6h3br3oh",
+      "edu-naoh-fecl3"
+    ],
+    "explanation": {
+      "principle": "苯酚电离出的苯氧负离子 C₆H₅O⁻ 作为配体，与 Fe³⁺ 配位生成紫色的 [Fe(C₆H₅O)₆]³⁻ 配离子，同时释放 H⁺：6C₆H₅OH + Fe³⁺ ⇌ [Fe(C₆H₅O)₆]³⁻ + 6H⁺。这是配位反应，Fe 仍为 +3 价，不属于氧化还原。",
+      "application": "用于检验苯酚及酚类物质，也可用于 Fe³⁺ 的定性检验。",
+      "safety": "苯酚与 FeCl₃ 均有腐蚀性，操作戴护目镜和手套；废液按规定回收。",
+      "extension": "该显色是可逆的：加酸使 H⁺ 浓度增大，平衡左移，紫色褪去；苯酚溶液过稀时显色不明显，此时用浓溴水检验（生成三溴苯酚白色沉淀）更灵敏。注意并非所有酚都显紫色——不同酚类颜色各异（甲苯酚显蓝色、邻苯二酚显绿色），且该反应并非苯酚专属。高考常按教材写\"6C₆H₅OH + Fe³⁺\"这一配平式。"
+    }
+  },
+  {
+    "id": "toluene-kmno4-benzoic",
+    "type": "氧化还原",
+    "reactants": [
+      "C",
+      "H",
+      "K",
+      "Mn",
+      "O",
+      "S"
+    ],
+    "product": "C₆H₅COOH + K₂SO₄ + MnSO₄ + H₂O",
+    "productName": "苯甲酸、硫酸钾、硫酸锰和水",
+    "equation": "5C₆H₅CH₃ + 6KMnO₄ + 9H₂SO₄ → 5C₆H₅COOH + 3K₂SO₄ + 6MnSO₄ + 14H₂O",
+    "condition": "酸性 KMnO₄ 溶液、加热",
+    "ionicEquation": "5C₆H₅CH₃ + 6MnO₄⁻ + 18H⁺ → 5C₆H₅COOH + 6Mn²⁺ + 14H₂O",
+    "description": "甲苯的侧链甲基被酸性高锰酸钾氧化为羧基，生成苯甲酸，紫色褪去。",
+    "phenomenon": "甲苯与酸性 KMnO₄ 溶液共热，紫红色逐渐褪去，生成苯甲酸（冷却后析出白色晶体）。",
+    "safety": "酸性 KMnO₄ 强氧化、有腐蚀性，浓硫酸稀释放热，须在通风橱内操作并佩戴防护。",
+    "relatedReactions": [
+      "organic-c7h8-hno3-tnt"
+    ],
+    "explanation": {
+      "principle": "甲苯侧链甲基上的碳（−3 价附近）被强氧化剂 KMnO₄ 氧化为羧基碳（+3 价），MnO₄⁻ 中 Mn 由 +7 价还原为 Mn²⁺（+2 价）。每个甲基碳失去 6e⁻，5 个甲苯共失 30e⁻；6 个 Mn 各得 5e⁻ 共得 30e⁻，电子守恒。净离子式：5C₆H₅CH₃ + 6MnO₄⁻ + 18H⁺ → 5C₆H₅COOH + 6Mn²⁺ + 14H₂O。",
+      "application": "苯的同系物侧链氧化的代表反应；用于鉴别苯与甲苯（苯不能使酸性 KMnO₄ 褪色，甲苯能）。",
+      "safety": "酸性 KMnO₄ 强氧化、有腐蚀性，浓硫酸稀释放热，须在通风橱内操作并佩戴防护。",
+      "extension": "高频考点：只有与苯环直接相连的碳（苄位碳）上有氢时，侧链才能被氧化成羧基——无论侧链多长，都只氧化到\"—COOH\"这一步。因此乙苯、丙苯也氧化成苯甲酸，而叔丁基苯（苄位无氢）不能被氧化。注意教材有时用简式 C₆H₅CH₃ + 3[O] → C₆H₅COOH + H₂O 表示，完整配平式以本条为准。"
+    }
+  },
+  {
+    "id": "glycerol-nitrate",
+    "type": "取代",
+    "reactants": [
+      "C",
+      "H",
+      "O",
+      "N"
+    ],
+    "product": "C₃H₅(ONO₂)₃ + H₂O",
+    "productName": "硝化甘油（三硝酸甘油酯）和水",
+    "equation": "C₃H₅(OH)₃ + 3HNO₃(浓) → C₃H₅(ONO₂)₃ + 3H₂O",
+    "condition": "浓硫酸催化、严格控制低温（混酸硝化）",
+    "description": "甘油（丙三醇）与浓硝酸发生酯化（硝化）反应，生成三硝酸甘油酯（硝化甘油）。",
+    "phenomenon": "生成无色油状液体（硝化甘油），不溶于水。",
+    "safety": "硝化甘油对撞击、摩擦和受热极敏感，剧烈爆炸！工业上须在低温、严格控温的混酸中制备；严禁加热或剧烈振荡，仅作理论了解，切勿自行尝试。",
+    "relatedReactions": [
+      "organic-fat-saponification",
+      "c6h6-hno3-c6h5no2"
+    ],
+    "explanation": {
+      "principle": "甘油 C₃H₅(OH)₃ 的三个羟基与浓硝酸发生酯化（硝酸酯化）：羟基的 H 与 HNO₃ 的 —OH 结合成水，—ONO₂ 接到碳骨架上，生成三硝酸甘油酯。1 mol 甘油消耗 3 mol HNO₃，生成 3 mol H₂O，原子守恒。",
+      "application": "硝化甘油是烈性炸药（达纳炸药的活性成分），也用作血管扩张药物（硝酸甘油舌下含服缓解心绞痛）。",
+      "safety": "硝化甘油对撞击、摩擦和受热极敏感，剧烈爆炸！工业上须在低温、严格控温的混酸中制备；严禁加热或剧烈振荡，仅作理论了解，切勿自行尝试。",
+      "extension": "这是\"硝酸酯\"（含 —ONO₂）而非\"硝基化合物\"（含 —NO₂ 直接连碳），二者结构不同。浓硫酸在此作催化剂和吸水剂，促进酯化并使平衡右移。注意：教材有时笼统写\"浓硫酸、加热\"，但硝化甘油制备实际必须低温（约 0~10 ℃）并严格控温，因产物受热易爆炸，本条按安全实际写条件。"
+    }
+  },
+  {
+    "id": "ethyl-formate-silver",
+    "type": "氧化还原",
+    "reactants": [
+      "C",
+      "H",
+      "O",
+      "Ag",
+      "N"
+    ],
+    "product": "NH₄OCOOC₂H₅ + Ag↓ + NH₃↑ + H₂O",
+    "productName": "碳酸单乙酯铵、银和氨",
+    "equation": "HCOOC₂H₅ + 2[Ag(NH₃)₂]OH → NH₄OCOOC₂H₅ + 2Ag↓ + 3NH₃↑ + H₂O",
+    "condition": "水浴加热",
+    "description": "甲酸乙酯分子中含醛基结构（HCOO—），能发生银镜反应，是羧酸衍生物中的特例。",
+    "phenomenon": "水浴加热后试管内壁形成一层光亮的银镜。",
+    "safety": "银氨溶液须现配现用，久置生成易爆的叠氮化银；反应后银镜用稀硝酸清洗，废液回收。",
+    "relatedReactions": [
+      "organic-hcooh-c2h5oh"
+    ],
+    "explanation": {
+      "principle": "甲酸乙酯 HCOOC₂H₅ 的 HCOO— 部分保留醛基结构（H—C=O），能被银氨溶液氧化：醛基碳由 +2 价升至 +4 价，Ag⁺ 由 +1 价还原为 Ag（0 价）。2 mol Ag⁺ 得 2e⁻ 与 1 mol 醛基失 2e⁻ 守恒，生成碳酸单乙酯的铵盐 NH₄OCOOC₂H₅，并析出银镜。",
+      "application": "用于检验甲酸酯（甲酸某酯）及含醛基结构的物质；是有机推断中判断甲酸酯结构的依据。",
+      "safety": "银氨溶液须现配现用，久置生成易爆的叠氮化银；反应后银镜用稀硝酸清洗，废液回收。",
+      "extension": "羧酸衍生物中，只有甲酸酯（HCOOR）因含醛基结构能发生银镜反应，乙酸乙酯等普通酯不能——这是区分甲酸酯与其他酯的关键。甲酸（HCOOH）本身也既有羧基又有醛基，同样能发生银镜反应。银镜反应须水浴加热，不能直接加热煮沸。"
+    }
+  },
+  {
+    "id": "no-co-catalytic",
+    "type": "氧化还原",
+    "reactants": [
+      "N",
+      "O",
+      "C"
+    ],
+    "product": "N₂ + CO₂",
+    "productName": "氮气和二氧化碳",
+    "equation": "2NO + 2CO → N₂ + 2CO₂",
+    "condition": "催化剂（Pt/Pd/Rh 等）、加热",
+    "description": "汽车尾气中的一氧化氮与一氧化碳在三元催化转化器中反应，生成无毒的氮气和二氧化碳。",
+    "phenomenon": "无色气体在催化剂表面反应，尾气中有害气体含量显著下降（本身无明显颜色变化）。",
+    "safety": "NO、CO 均有毒（CO 与血红蛋白结合、NO 刺激呼吸道），尾气须经催化处理达标后排放。",
+    "relatedReactions": [],
+    "explanation": {
+      "principle": "NO 中 N 为 +2 价，被还原为 N₂（0 价）；CO 中 C 为 +2 价，被氧化为 CO₂（+4 价）。2 个 N 各得 2e⁻ 共 4e⁻，2 个 C 各失 2e⁻ 共 4e⁻，电子守恒，配平为 2NO + 2CO → N₂ + 2CO₂。",
+      "application": "汽车三元催化转化器的核心反应之一，同时消除 CO 和 NOₓ 两种污染物，是环保化学的经典考点。",
+      "safety": "NO、CO 均有毒（CO 与血红蛋白结合、NO 刺激呼吸道），尾气须经催化处理达标后排放。",
+      "extension": "三元催化器在催化剂（铂、钯、铑）和一定温度下，把 CO、NOₓ、碳氢化合物转化为 CO₂、N₂ 和 H₂O。注意该反应需催化剂和适宜温度，冷启动时转化效率低；使用中要避免含铅汽油使催化剂中毒。"
+    }
+  },
+  {
+    "id": "na2s2o3-h2so4",
+    "type": "复分解",
+    "reactants": [
+      "Na",
+      "S",
+      "O",
+      "H"
+    ],
+    "product": "Na₂SO₄ + S↓ + SO₂↑ + H₂O",
+    "productName": "硫酸钠、硫、二氧化硫和水",
+    "equation": "Na₂S₂O₃ + H₂SO₄ → Na₂SO₄ + S↓ + SO₂↑ + H₂O",
+    "condition": "常温",
+    "ionicEquation": "S₂O₃²⁻ + 2H⁺ → S↓ + SO₂↑ + H₂O",
+    "description": "硫代硫酸钠与稀硫酸反应，发生歧化生成硫单质（淡黄色浑浊）和二氧化硫（刺激性气味）。",
+    "phenomenon": "无色溶液逐渐变浑浊，析出淡黄色硫沉淀，同时放出有刺激性气味的气体（SO₂）。",
+    "safety": "SO₂ 有毒、刺激呼吸道，须在通风橱内操作；稀硫酸有腐蚀性，佩戴护目镜。",
+    "relatedReactions": [
+      "so2-naoh-na2so3"
+    ],
+    "explanation": {
+      "principle": "S₂O₃²⁻ 中硫的平均价态为 +2，在酸性条件下发生歧化：一部分硫由 +2 降至 0（生成 S↓），另一部分由 +2 升至 +4（生成 SO₂），得失电子相等。净离子式：S₂O₃²⁻ + 2H⁺ → S↓ + SO₂↑ + H₂O。",
+      "application": "测定化学反应速率的经典实验：通过观察溶液变浑浊（硫析出）遮住烧杯底部\"十字\"所需时间，比较不同浓度、温度下的反应速率。",
+      "safety": "SO₂ 有毒、刺激呼吸道，须在通风橱内操作；稀硫酸有腐蚀性，佩戴护目镜。",
+      "extension": "硫代硫酸钠（Na₂S₂O₃）俗称大苏打、海波，是照相定影剂（溶解未曝光的 AgBr）。该反应必须在酸性条件下发生——加入稀硫酸提供 H⁺ 才触发歧化，这是\"控制变量法\"探究浓度/温度对速率影响的常用体系。"
+    }
+  },
+  {
+    "id": "al-anodic-oxidation",
+    "type": "电解",
+    "reactants": [
+      "Al",
+      "O",
+      "H"
+    ],
+    "product": "Al₂O₃ + H₂↑",
+    "productName": "氧化铝和氢气",
+    "equation": "2Al + 3H₂O → Al₂O₃ + 3H₂↑",
+    "condition": "通电（铝作阳极，稀硫酸等电解液）",
+    "description": "铝的阳极氧化：铝作阳极，表面被氧化生成致密的氧化铝保护膜。",
+    "phenomenon": "通电后铝件表面逐渐形成一层均匀、致密的氧化膜，可染色；阴极有气泡（H₂）放出。",
+    "safety": "电解须用直流电源并控制电压电流，电解液（稀硫酸）有腐蚀性，佩戴防护；氢气易燃，保持通风。",
+    "relatedReactions": [
+      "electrolysis-al2o3-molten"
+    ],
+    "explanation": {
+      "principle": "电解时铝作阳极失电子被氧化：2Al + 3H₂O − 6e⁻ → Al₂O₃ + 6H⁺；阴极 H⁺ 得电子：6H⁺ + 6e⁻ → 3H₂↑。两式相加得总反应 2Al + 3H₂O →(通电) Al₂O₃ + 3H₂↑。阳极生成的 Al₂O₃ 膜致密且附着牢固。",
+      "application": "铝型材、手机外壳、飞机零件的表面处理：阳极氧化膜耐腐蚀、耐磨，且多孔可染色，兼具装饰性。",
+      "safety": "电解须用直流电源并控制电压电流，电解液（稀硫酸）有腐蚀性，佩戴防护；氢气易燃，保持通风。",
+      "extension": "阳极氧化膜是铝本身被氧化生成的（与电镀不同——电镀是镀上其他金属）。注意与工业炼铝区分：炼铝是电解熔融 Al₂O₃（冰晶石作熔剂）在阴极得到金属铝；阳极氧化是电解稀硫酸、铝作阳极在表面生成氧化膜，二者电解液和目的完全不同，是电化学高频易混点。"
+    }
+  },
+  {
+    "id": "mgcl2-caoh2",
+    "type": "复分解",
+    "reactants": [
+      "Mg",
+      "Cl",
+      "Ca",
+      "O",
+      "H"
+    ],
+    "product": "Mg(OH)₂↓ + CaCl₂",
+    "productName": "氢氧化镁和氯化钙",
+    "equation": "MgCl₂ + Ca(OH)₂ → Mg(OH)₂↓ + CaCl₂",
+    "condition": "常温（石灰乳）",
+    "ionicEquation": "Mg²⁺ + 2OH⁻ → Mg(OH)₂↓",
+    "description": "海水提镁中，用石灰乳沉淀海水中的 Mg²⁺，生成氢氧化镁沉淀。",
+    "phenomenon": "向含 Mg²⁺ 的海水中加入石灰乳，产生白色絮状沉淀（氢氧化镁）。",
+    "safety": "石灰乳（Ca(OH)₂）强碱性、有腐蚀性，操作时佩戴护目镜和手套。",
+    "relatedReactions": [
+      "double-mgcl2-naoh",
+      "decomp-mgco3"
+    ],
+    "explanation": {
+      "principle": "石灰乳提供的 OH⁻ 与海水中的 Mg²⁺ 结合生成难溶的 Mg(OH)₂ 沉淀：Mg²⁺ + 2OH⁻ → Mg(OH)₂↓，是复分解（沉淀）反应。",
+      "application": "工业海水提镁的第一步：沉淀富集镁离子。Mg(OH)₂ 再用盐酸溶解得 MgCl₂，浓缩结晶、熔融电解得金属镁。",
+      "safety": "石灰乳（Ca(OH)₂）强碱性、有腐蚀性，操作时佩戴护目镜和手套。",
+      "extension": "工业上用石灰乳而不用 NaOH，因为石灰乳来自海滩贝壳煅烧（CaCO₃ → CaO → Ca(OH)₂），原料廉价易得，成本低——这是工业流程题常考的\"试剂选择\"理由。海水中 Mg²⁺ 浓度低，沉淀法是富集的关键步骤。"
+    }
+  },
+  {
+    "id": "br2-so2-h2o",
+    "type": "氧化还原",
+    "reactants": [
+      "Br",
+      "S",
+      "O",
+      "H"
+    ],
+    "product": "HBr + H₂SO₄",
+    "productName": "氢溴酸和硫酸",
+    "equation": "Br₂ + SO₂ + 2H₂O → 2HBr + H₂SO₄",
+    "condition": "常温（SO₂ 水溶液吸收溴蒸气）",
+    "ionicEquation": "Br₂ + SO₂ + 2H₂O → 4H⁺ + 2Br⁻ + SO₄²⁻",
+    "description": "海水提溴中，用二氧化硫水溶液吸收吹出的溴蒸气，将 Br₂ 还原为 HBr 实现溴的富集。",
+    "phenomenon": "红棕色的溴蒸气被 SO₂ 水溶液吸收后褪色，得到无色溶液（含 HBr 和 H₂SO₄）。",
+    "safety": "Br₂ 有强腐蚀性和毒性，SO₂ 刺激呼吸道，均须在通风橱内操作；佩戴护目镜和防酸手套。",
+    "relatedReactions": [
+      "br2-h2o-hbr-hbro",
+      "br2-nai-nabr-i2",
+      "so2-naoh-na2so3"
+    ],
+    "explanation": {
+      "principle": "Br₂ 中 Br 由 0 价被还原为 −1（HBr），SO₂ 中 S 由 +4 价被氧化为 +6（H₂SO₄）。2 个 Br 各得 1e⁻ 共 2e⁻，1 个 S 失 2e⁻，电子守恒，配平为 Br₂ + SO₂ + 2H₂O → 2HBr + H₂SO₄。离子式：Br₂ + SO₂ + 2H₂O → 4H⁺ + 2Br⁻ + SO₄²⁻。",
+      "application": "海水提溴\"吹出法\"的富集步骤：空气吹出的低浓度 Br₂ 用 SO₂ 水溶液吸收，转化为 HBr 富集，再通 Cl₂ 氧化得到高浓度 Br₂。",
+      "safety": "Br₂ 有强腐蚀性和毒性，SO₂ 刺激呼吸道，均须在通风橱内操作；佩戴护目镜和防酸手套。",
+      "extension": "海水提溴主线：海水浓缩酸化 → Cl₂ 氧化 Br⁻ 得 Br₂ → 空气吹出 → SO₂ 吸收富集（本步，Br₂→HBr）→ 再通 Cl₂ 氧化 → 蒸馏得液溴。SO₂ 吸收是\"富集\"而非\"制取\"，作用是把低浓度溴蒸气转化为高浓度 HBr 溶液，这一步常被考到。"
+    }
   }
 ]
