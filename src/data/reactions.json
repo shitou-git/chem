@@ -1329,7 +1329,8 @@
     "relatedReactions": [
       "double-na2co3-hcl",
       "double-na2co3-cacl2",
-      "double-na2co3-bacl2"
+      "double-na2co3-bacl2",
+      "industrial-hou-soda"
     ],
     "explanation": {
       "principle": "碳酸氢钠受热分解生成碳酸钠、水和二氧化碳，属于分解反应，化合价不变。",
@@ -3455,7 +3456,8 @@
       "safety": "氯气为剧毒气体，吸入会严重损伤呼吸道。实验必须在通风橱中进行，尾气用NaOH溶液吸收。",
       "extension": "溶液由浅绿色变为棕黄色；氯气是常见强氧化剂。工业上可通氯气把 FeCl₂ 氧化为 FeCl₃，用于除去 FeCl₃ 溶液中的 FeCl₂ 杂质，不引入新的阴离子。"
     },
-    "phenomenon": "浅绿色氯化亚铁溶液通入黄绿色氯气后，溶液逐渐变为黄色，氯气颜色褪去。生成的 Fe³⁺ 加 KSCN 溶液后显血红色，可用于检验 Fe³⁺。"
+    "phenomenon": "浅绿色氯化亚铁溶液通入黄绿色氯气后，溶液逐渐变为黄色，氯气颜色褪去。生成的 Fe³⁺ 加 KSCN 溶液后显血红色，可用于检验 Fe³⁺。",
+    "ionicEquation": "2Fe²⁺ + Cl₂ → 2Fe³⁺ + 2Cl⁻"
   },
   {
     "id": "fecl3-fe-fecl2",
@@ -3481,7 +3483,8 @@
       "safety": "常规实验室安全操作：佩戴护目镜和实验服，在通风良好的环境中进行。",
       "extension": "溶液由棕黄色变为浅绿色；同种元素高价与低价发生归中。"
     },
-    "phenomenon": "黄色氯化铁溶液中加入铁粉，溶液逐渐由黄色变为浅绿色，铁粉部分溶解。生成的 Fe²⁺ 加 K₃[Fe(CN)₆] 溶液生成蓝色沉淀，可用于检验 Fe²⁺。"
+    "phenomenon": "黄色氯化铁溶液中加入铁粉，溶液逐渐由黄色变为浅绿色，铁粉部分溶解。生成的 Fe²⁺ 加 K₃[Fe(CN)₆] 溶液生成蓝色沉淀，可用于检验 Fe²⁺。",
+    "ionicEquation": "2Fe³⁺ + Fe → 3Fe²⁺"
   },
   {
     "id": "fecl3-cu-fecl2-cucl2",
@@ -3705,7 +3708,8 @@
     "relatedReactions": [
       "double-caco3-hcl",
       "double-caoh2-hcl",
-      "double-na2co3-cacl2"
+      "double-na2co3-cacl2",
+      "bleaching-powder-failure"
     ],
     "explanation": {
       "principle": "氯气与石灰乳反应，氯由0价发生歧化（部分降至−1价生成氯化钙、部分升至+1价生成次氯酸钙）。",
@@ -3731,7 +3735,8 @@
     "relatedReactions": [
       "h-cl",
       "decomp-nh4cl",
-      "replace-zn-h"
+      "replace-zn-h",
+      "bleaching-powder-failure"
     ],
     "explanation": {
       "principle": "次氯酸见光分解生成盐酸和氧气，氯由+1价降至−1价被还原，氧由−2价升至0价被氧化。",
@@ -3810,7 +3815,8 @@
     "relatedReactions": [
       "so2-h2o-h2so3",
       "so3-h2o-h2so4",
-      "so2-naoh-na2so3"
+      "so2-naoh-na2so3",
+      "industrial-pyrite-roast"
     ],
     "explanation": {
       "principle": "二氧化硫与氧气化合生成三氧化硫，硫由+4价升至+6价被氧化（二氧化硫是还原剂），氧由0价降至−2价被还原；反应可逆且放热。",
@@ -15101,6 +15107,181 @@
       "application": "用于理解反应物用量对产物的影响，与硬水软化、水垢形成相关。",
       "safety": "常规实验室安全操作：佩戴护目镜和实验服，在通风良好的环境中进行。",
       "extension": "碳酸氢钠过量时生成碳酸钠；与少量碳酸氢钠生成氢氧化钠的产物不同。"
+    }
+  },
+  {
+    "id": "industrial-hou-soda",
+    "type": "复分解",
+    "reactants": [
+      "Na",
+      "Cl",
+      "N",
+      "H",
+      "C",
+      "O"
+    ],
+    "product": "NaHCO₃↓ + NH₄Cl",
+    "productName": "碳酸氢钠和氯化铵",
+    "equation": "NaCl + NH₃ + CO₂ + H₂O → NaHCO₃↓ + NH₄Cl",
+    "ionicEquation": "Na⁺ + NH₃ + CO₂ + H₂O → NaHCO₃↓ + NH₄⁺",
+    "condition": "低温",
+    "description": "侯氏制碱法（联合制碱法）的核心反应：向饱和食盐水中通入氨气和二氧化碳，利用碳酸氢钠溶解度较小析出晶体，同时得到副产品氯化铵。",
+    "phenomenon": "向饱和氨盐水中通入二氧化碳，溶液中逐渐析出白色细小晶体（碳酸氢钠）。",
+    "industrialUse": "联合制碱法——同时生产纯碱(Na₂CO₃)和氮肥氯化铵",
+    "dailyLife": "纯碱用于玻璃、造纸、洗涤剂；氯化铵可作氮肥",
+    "safety": "氨气有刺激性气味且易液化，操作须在通风橱中进行；注意防止氨水中和时放热。",
+    "relatedReactions": [
+      "decomp-nahco3",
+      "nacl-agno3-agcl",
+      "co2-h2o-h2co3"
+    ],
+    "explanation": {
+      "principle": "向饱和食盐水中先通氨气再通二氧化碳，生成碳酸氢根；由于碳酸氢钠在该条件下溶解度小而结晶析出，剩余铵根与氯离子形成氯化铵。此反应无化合价变化，属于复分解，能发生的关键是溶解度差异。",
+      "application": "我国化学家侯德榜创立的联合制碱法，同时制得纯碱和氯化铵肥料，食盐利用率高达96%，比索尔维法更先进。",
+      "safety": "氨气有刺激性气味且易液化，操作须在通风橱中进行；注意防止氨水中和时放热。",
+      "extension": "必须先通氨气使溶液呈碱性，才能充分吸收二氧化碳；析出的NaHCO₃煅烧即得纯碱：2NaHCO₃ → Na₂CO₃ + CO₂↑ + H₂O，CO₂可循环使用。"
+    }
+  },
+  {
+    "id": "bleaching-powder-failure",
+    "type": "复分解",
+    "reactants": [
+      "Ca",
+      "Cl",
+      "O",
+      "C",
+      "H"
+    ],
+    "product": "CaCO₃↓ + 2HClO",
+    "productName": "碳酸钙和次氯酸",
+    "equation": "Ca(ClO)₂ + CO₂ + H₂O → CaCO₃↓ + 2HClO",
+    "condition": "空气中",
+    "description": "漂白粉长期露置于空气中会与二氧化碳、水反应生成次氯酸，次氯酸见光分解后使漂白粉失效，这是漂白粉必须密封保存的原因。",
+    "phenomenon": "漂白粉长期暴露在空气中，有效成分逐渐减少，最终失去漂白消毒能力。",
+    "dailyLife": "漂白粉需密封避光保存，否则久置失效",
+    "safety": "生成的次氯酸见光易分解，漂白粉应密封、避光、干燥保存。",
+    "relatedReactions": [
+      "cl2-caoh2-cacl2-ca(clo)2",
+      "hclo-decomp",
+      "double-caco3-hcl"
+    ],
+    "explanation": {
+      "principle": "空气中的二氧化碳与水形成碳酸，与次氯酸钙反应生成更难溶的碳酸钙，并置换出次氯酸；碳酸酸性强于次氯酸，属强酸制弱酸，各元素化合价不变。",
+      "application": "解释漂白粉久置失效的原因：真正起漂白作用的是生成的HClO，而HClO不稳定易分解，因此须密封保存。",
+      "safety": "生成的次氯酸见光易分解，漂白粉应密封、避光、干燥保存。",
+      "extension": "漂白粉有效成分是Ca(ClO)₂；失效过程为两步——先与CO₂生成HClO，再经 2HClO →(光照) 2HCl + O₂↑ 分解。使用时若加稀盐酸可更快释放HClO，但不可与洁厕灵（盐酸）混用，以免产生氯气。"
+    }
+  },
+  {
+    "id": "foam-extinguisher",
+    "type": "复分解",
+    "reactants": [
+      "Al",
+      "S",
+      "O",
+      "Na",
+      "H",
+      "C"
+    ],
+    "product": "3Na₂SO₄ + 2Al(OH)₃↓ + 6CO₂↑",
+    "productName": "硫酸钠、氢氧化铝和二氧化碳",
+    "equation": "Al₂(SO₄)₃ + 6NaHCO₃ → 3Na₂SO₄ + 2Al(OH)₃↓ + 6CO₂↑",
+    "ionicEquation": "Al³⁺ + 3HCO₃⁻ → Al(OH)₃↓ + 3CO₂↑",
+    "condition": "常温",
+    "description": "泡沫灭火器的反应原理：硫酸铝溶液与碳酸氢钠溶液混合发生相互促进的水解反应，产生大量二氧化碳和氢氧化铝泡沫。",
+    "phenomenon": "两种溶液混合后剧烈反应，产生大量白色泡沫（CO₂气体与Al(OH)₃），从喷嘴喷出覆盖在燃烧物表面。",
+    "safety": "Al³⁺ 盐溶液呈酸性，避免接触皮肤和眼睛；灭火器不可用于活泼金属（Na、K、Mg）火灾。",
+    "relatedReactions": [
+      "hydrolysis-al2so43-colloid",
+      "double-na2co3-hcl",
+      "nahco3-hcl-nacl-h2o-co2"
+    ],
+    "explanation": {
+      "principle": "Al³⁺ 水解显酸性，HCO₃⁻ 水解显碱性，二者相互促进使水解进行到底，生成Al(OH)₃沉淀和CO₂气体。Al³⁺ + 3HCO₃⁻ → Al(OH)₃↓ + 3CO₂↑，各元素化合价不变。",
+      "application": "泡沫灭火器利用此反应产生的大量CO₂和Al(OH)₃泡沫隔绝空气灭火，适用于一般固体和油类火灾。",
+      "safety": "Al³⁺ 盐溶液呈酸性，避免接触皮肤和眼睛；灭火器不可用于活泼金属（Na、K、Mg）火灾。",
+      "extension": "注意Al³⁺ 与 HCO₃⁻（或CO₃²⁻）不能大量共存，会发生相互促进的双水解；这正是泡沫灭火器的原理，也是离子共存题的高频考点。不能用于电器火灾（需先断电）和活泼金属火灾。"
+    }
+  },
+  {
+    "id": "industrial-pyrite-roast",
+    "type": "氧化还原",
+    "reactants": [
+      "Fe",
+      "S",
+      "O"
+    ],
+    "product": "Fe₂O₃ + SO₂",
+    "productName": "氧化铁和二氧化硫",
+    "equation": "4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂",
+    "condition": "高温（沸腾炉）",
+    "description": "接触法制硫酸的造气步骤：黄铁矿（FeS₂）在沸腾炉中焙烧，生成二氧化硫，是硫酸工业的原料气来源。",
+    "phenomenon": "黄铁矿在沸腾炉中剧烈燃烧，发出蓝绿色火焰，生成红棕色氧化铁废渣和有刺激性气味的二氧化硫气体。",
+    "industrialUse": "接触法制硫酸——沸腾炉造气阶段",
+    "safety": "SO₂ 有毒、有强刺激性，须密闭操作并处理尾气（用碱液吸收）；高温注意防烫。",
+    "relatedReactions": [
+      "so2-o2-so3",
+      "fe-o-s",
+      "so2-naoh-na2so3"
+    ],
+    "explanation": {
+      "principle": "黄铁矿在高温下被氧气氧化，铁由+2价升至+3价、硫由−1价升至+4价，氧由0价降至−2价；FeS₂ 既是还原剂（Fe、S 均被氧化），O₂ 是氧化剂。",
+      "application": "这是接触法制硫酸的第一步（造气），所得SO₂ 经净化后送入接触室催化氧化为SO₃。",
+      "safety": "SO₂ 有毒、有强刺激性，须密闭操作并处理尾气（用碱液吸收）；高温注意防烫。",
+      "extension": "现代硫酸厂也常用硫磺代替黄铁矿燃烧制SO₂（S + O₂ → SO₂），流程更短、污染更少。沸腾炉使矿粉悬浮充分接触氧气，提高焙烧效率。"
+    }
+  },
+  {
+    "id": "organic-acetylene-polymerization",
+    "type": "加聚",
+    "reactants": [
+      "C",
+      "H"
+    ],
+    "product": "-(CH=CH)ₙ-",
+    "productName": "聚乙炔",
+    "equation": "nC₂H₂ → -(CH=CH)ₙ-",
+    "condition": "催化剂、加热",
+    "description": "乙炔在催化剂作用下发生加聚反应，生成主链含交替双键的聚乙炔，是重要的导电高分子材料。",
+    "phenomenon": "乙炔气体在催化剂表面聚合，生成具有金属光泽的黑色或银白色聚乙炔薄膜。",
+    "application": "聚乙炔是导电高分子，掺杂后可导电，用于有机电子器件",
+    "safety": "乙炔与空气混合爆炸极限很宽，点燃前须验纯；聚合操作须远离火源并防爆。",
+    "relatedReactions": [
+      "c2h2-o2-combustion",
+      "organic-ethylene-polymerization"
+    ],
+    "explanation": {
+      "principle": "乙炔分子中的碳碳三键在催化剂作用下打开一个π键，分子间相互加成连接成长链，生成含交替单双键的共轭高分子——聚乙炔，属于加聚反应，无小分子副产物。",
+      "application": "聚乙炔经碘等掺杂后具有金属般导电性，是导电高分子材料的奠基性成果（2000年诺贝尔化学奖）。",
+      "safety": "乙炔与空气混合爆炸极限很宽，点燃前须验纯；聚合操作须远离火源并防爆。",
+      "extension": "聚乙炔主链保留交替双键（共轭结构），这是其导电性的来源；与聚乙烯（主链全单键）不同。乙炔加聚只打开三键中的一个键，故链节仍含双键。"
+    }
+  },
+  {
+    "id": "organic-oil-hydrogenation",
+    "type": "氧化还原",
+    "reactants": [
+      "C",
+      "H",
+      "O"
+    ],
+    "product": "(C₁₇H₃₅COO)₃C₃H₅",
+    "productName": "硬脂酸甘油酯（硬化油）",
+    "equation": "(C₁₇H₃₃COO)₃C₃H₅ + 3H₂ → (C₁₇H₃₅COO)₃C₃H₅",
+    "condition": "Ni 催化、加热加压",
+    "description": "液态植物油（含碳碳双键的不饱和高级脂肪酸甘油酯）与氢气加成，双键被氢化饱和，转化为固态的硬化油，又称油脂的氢化或硬化。",
+    "phenomenon": "液态油在镍催化剂和加热加压下加氢，逐渐变为白色固态或半固态的油脂。",
+    "application": "工业制人造奶油、起酥油，便于运输储存并提高稳定性",
+    "safety": "氢气易燃易爆，加热加压操作须严格防爆、检查设备密封性。",
+    "relatedReactions": [
+      "organic-fat-saponification",
+      "c2h4-h2-c2h6"
+    ],
+    "explanation": {
+      "principle": "油酸甘油酯等不饱和油脂分子中的碳碳双键与氢气发生加成反应，双键变为单键，碳由不饱和变为饱和；氢由0价升至+1价被氧化，碳被还原，油脂由液态变为固态。",
+      "application": "油脂氢化可将廉价液态植物油转化为固态硬化油，用于制造人造黄油、肥皂原料，延长保质期。",
+      "safety": "氢气易燃易爆，加热加压操作须严格防爆、检查设备密封性。",
+      "extension": "氢化提高饱和度和熔点；但不完全氢化会产生反式脂肪酸，过量摄入有害健康，因此食品工业倾向完全氢化或分提工艺。油脂氢化既是加成反应也是还原反应。"
     }
   }
 ]
