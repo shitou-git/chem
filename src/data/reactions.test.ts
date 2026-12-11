@@ -14,7 +14,7 @@ import {
 
 describe("reaction phenomenon data", () => {
   it("每条反应都有非空实验现象", () => {
-    expect(REACTIONS.length).toBe(579);
+    expect(REACTIONS.length).toBe(590);
     for (const reaction of REACTIONS) {
       expect(reaction.phenomenon.trim().length, `${reaction.id} 缺少实验现象`).toBeGreaterThan(4);
     }

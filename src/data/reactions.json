@@ -15604,5 +15604,308 @@
       "safety": "Br₂ 有强腐蚀性和毒性，SO₂ 刺激呼吸道，均须在通风橱内操作；佩戴护目镜和防酸手套。",
       "extension": "海水提溴主线：海水浓缩酸化 → Cl₂ 氧化 Br⁻ 得 Br₂ → 空气吹出 → SO₂ 吸收富集（本步，Br₂→HBr）→ 再通 Cl₂ 氧化 → 蒸馏得液溴。SO₂ 吸收是\"富集\"而非\"制取\"，作用是把低浓度溴蒸气转化为高浓度 HBr 溶液，这一步常被考到。"
     }
+  },
+  {
+    "id": "hydrolysis-cac2",
+    "type": "水解",
+    "reactants": [
+      "Ca",
+      "C",
+      "H",
+      "O"
+    ],
+    "product": "Ca(OH)₂ + C₂H₂↑",
+    "productName": "氢氧化钙和乙炔",
+    "equation": "CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂↑",
+    "condition": "常温",
+    "description": "电石（碳化钙）与水剧烈反应，生成乙炔气体和氢氧化钙，是实验室和工业制取乙炔的方法。",
+    "phenomenon": "灰黑色块状电石遇水剧烈反应，放出大量热，产生无色气泡（乙炔），水变浑浊（生成氢氧化钙）。",
+    "safety": "反应剧烈放热、乙炔易燃，须缓慢滴加水并远离火源；电石遇水易燃，干燥保存。",
+    "relatedReactions": [
+      "ca-c",
+      "organic-c2h2-h2o",
+      "mg3n2-h2o-mgoh2-nh3"
+    ],
+    "explanation": {
+      "principle": "碳化钙中的 C₂²⁻（乙炔负离子）与水发生水解：每个碳负离子结合水中的 H⁺ 生成乙炔 C₂H₂，Ca²⁺ 与 OH⁻ 结合成 Ca(OH)₂。CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂↑，是离子型碳化物的典型水解。",
+      "application": "实验室与工业制乙炔的起点；乙炔是有机合成重要原料（制乙醛、氯乙烯、聚乙炔等），也用于氧炔焰切割焊接。",
+      "safety": "反应剧烈放热、乙炔易燃，须缓慢滴加水并远离火源；电石遇水易燃，干燥保存。",
+      "extension": "极高频考点：电石制乙炔是有机推断题的常用起点——乙炔水化得乙醛，乙醛氧化得乙酸，乙炔加 HCl 得氯乙烯。实验室常用饱和食盐水代替水以减缓反应速率，并用分液漏斗控制滴加。电石含 CaO 等杂质，产生的乙炔常混有 H₂S、PH₃，须净化。"
+    }
+  },
+  {
+    "id": "hydrolysis-al4c3",
+    "type": "水解",
+    "reactants": [
+      "Al",
+      "C",
+      "H",
+      "O"
+    ],
+    "product": "Al(OH)₃↓ + CH₄↑",
+    "productName": "氢氧化铝和甲烷",
+    "equation": "Al₄C₃ + 12H₂O → 4Al(OH)₃↓ + 3CH₄↑",
+    "condition": "常温",
+    "description": "碳化铝与水反应，发生彻底的双水解，生成氢氧化铝沉淀和甲烷气体。",
+    "phenomenon": "碳化铝固体遇水反应，产生无色气泡（甲烷），并生成白色胶状沉淀（氢氧化铝）。",
+    "safety": "甲烷易燃，反应须远离明火、注意通风；生成的氢氧化铝沉淀勿直接接触。",
+    "relatedReactions": [
+      "mg3n2-h2o-mgoh2-nh3"
+    ],
+    "explanation": {
+      "principle": "碳化铝中 C⁴⁻ 与 Al³⁺ 在水中发生相互促进的彻底双水解：C⁴⁻ 结合 H⁺ 生成 CH₄，Al³⁺ 结合 OH⁻ 生成 Al(OH)₃↓。Al₄C₃ + 12H₂O → 4Al(OH)₃↓ + 3CH₄↑，原子守恒。",
+      "application": "实验室制取甲烷的方法之一；也是离子型碳化物（含 C⁴⁻）水解的典型代表。",
+      "safety": "甲烷易燃，反应须远离明火、注意通风；生成的氢氧化铝沉淀勿直接接触。",
+      "extension": "与电石（CaC₂，含 C₂²⁻）水解生成乙炔对比：碳负离子的价态决定产物——C⁴⁻ 生成 CH₄，C₂²⁻ 生成 C₂H₂。这类\"盐离子+水\"的反应本质是双水解，与 Al₂S₃ 水解生成 Al(OH)₃ 和 H₂S 同理。"
+    }
+  },
+  {
+    "id": "ch3cho-o2-ch3cooh",
+    "type": "氧化还原",
+    "reactants": [
+      "C",
+      "H",
+      "O"
+    ],
+    "product": "CH₃COOH",
+    "productName": "乙酸",
+    "equation": "2CH₃CHO + O₂ → 2CH₃COOH",
+    "condition": "催化剂、加热",
+    "description": "乙醛在催化剂作用下被氧气氧化为乙酸，是工业制乙酸的重要方法。",
+    "phenomenon": "乙醛在催化剂和加热条件下与氧气反应，生成有刺激性酸味的乙酸（液态）。",
+    "safety": "乙醛易挥发、易燃，乙酸有腐蚀性；反应须在通风橱中控制温度进行。",
+    "relatedReactions": [
+      "ch3cho-cuoh2-ch3cooh",
+      "c2h5oh-cu-o2-ch3cho",
+      "organic-c2h2-h2o",
+      "ch3cooh-c2h5oh-ester"
+    ],
+    "explanation": {
+      "principle": "乙醛的醛基（—CHO）被 O₂ 氧化为羧基（—COOH）：醛基碳由 +1 价升至 +3 价，O₂ 中氧由 0 价降至 −2 价。2 个乙醛各失 2e⁻ 共 4e⁻，1 个 O₂ 得 4e⁻，配平为 2CH₃CHO + O₂ → 2CH₃COOH。",
+      "application": "工业上乙醛催化氧化制乙酸（醋酸），是乙酸的重要生产路线之一。",
+      "safety": "乙醛易挥发、易燃，乙酸有腐蚀性；反应须在通风橱中控制温度进行。",
+      "extension": "高频易漏反应：乙醛既能被弱氧化剂（银氨溶液、新制 Cu(OH)₂）氧化成乙酸，也能被 O₂ 催化氧化成乙酸。这条工业氧化式与乙醛的银镜/斐林反应并列，是有机推断\"乙醛→乙酸\"的关键一步。乙醛可由乙炔水化或乙醇催化氧化得到。"
+    }
+  },
+  {
+    "id": "c2h5oh-k2cr2o7-breath",
+    "type": "氧化还原",
+    "reactants": [
+      "C",
+      "H",
+      "O",
+      "K",
+      "Cr",
+      "S"
+    ],
+    "product": "CH₃COOH + K₂SO₄ + Cr₂(SO₄)₃ + H₂O",
+    "productName": "乙酸、硫酸钾、硫酸铬和水",
+    "equation": "3C₂H₅OH + 2K₂Cr₂O₇ + 8H₂SO₄ → 3CH₃COOH + 2K₂SO₄ + 2Cr₂(SO₄)₃ + 11H₂O",
+    "condition": "常温（酸性重铬酸钾溶液）",
+    "description": "酸性重铬酸钾将乙醇氧化为乙酸，Cr₂O₇²⁻（橙色）被还原为 Cr³⁺（绿色），是酒驾检测的原理。",
+    "phenomenon": "橙色的酸性重铬酸钾溶液与乙醇蒸气接触后变为绿色（Cr³⁺）。",
+    "safety": "重铬酸钾有毒、强氧化且致癌（六价铬），浓硫酸强腐蚀，须在通风橱内佩戴防护操作，含铬废液专门回收。",
+    "relatedReactions": [
+      "organic-c2h5oh-kmno4",
+      "k2cr2o7-h2so4-fe-k2so4",
+      "c2h5oh-cu-o2-ch3cho"
+    ],
+    "explanation": {
+      "principle": "酸性条件下重铬酸钾是强氧化剂（Cr 由 +6 降至 +3），把乙醇的羟基碳从 −1 价氧化到乙酸羧基碳的 +3 价。3 个乙醇各失 4e⁻ 共 12e⁻，4 个 Cr 各得 3e⁻ 共 12e⁻，电子守恒，配平为 3C₂H₅OH + 2K₂Cr₂O₇ + 8H₂SO₄ → 3CH₃COOH + 2K₂SO₄ + 2Cr₂(SO₄)₃ + 11H₂O。",
+      "application": "酒驾检测：呼气中的乙醇使酸性重铬酸钾由橙变绿，颜色变化可判断酒精含量。",
+      "safety": "重铬酸钾有毒、强氧化且致癌（六价铬），浓硫酸强腐蚀，须在通风橱内佩戴防护操作，含铬废液专门回收。",
+      "extension": "高考信息题常客，本质是\"强氧化剂把乙醇一步步氧化：乙醇→乙醛→乙酸\"。酸性 KMnO₄ 氧化乙醇（另一条已收录）现象是紫色褪去，本条是橙色变绿色，两者常对比考查。注意 Cr₂O₇²⁻ 中 Cr 为 +6 价（橙），Cr³⁺ 为绿色，颜色变化即价态变化的直观体现。"
+    }
+  },
+  {
+    "id": "al3-al02-double-hydrolysis",
+    "type": "复分解",
+    "reactants": [
+      "Al",
+      "O",
+      "H"
+    ],
+    "product": "Al(OH)₃↓",
+    "productName": "氢氧化铝",
+    "equation": "Al³⁺ + 3AlO₂⁻ + 6H₂O → 4Al(OH)₃↓",
+    "condition": "常温",
+    "ionicEquation": "Al³⁺ + 3AlO₂⁻ + 6H₂O → 4Al(OH)₃↓",
+    "description": "铝离子与偏铝酸根发生相互促进的双水解，生成氢氧化铝沉淀。",
+    "phenomenon": "含 Al³⁺ 的溶液与含 AlO₂⁻ 的溶液混合，立即产生大量白色胶状沉淀（氢氧化铝）。",
+    "safety": "铝盐与偏铝酸盐溶液均有刺激性，操作时佩戴护目镜和手套。",
+    "relatedReactions": [
+      "aloh3-naoh-naalo2",
+      "naalo2-hcl-aloh3",
+      "naalo2-co2-aloh3"
+    ],
+    "explanation": {
+      "principle": "Al³⁺ 水解显酸性（结合 OH⁻），AlO₂⁻ 水解显碱性（结合 H⁺），两者混合时相互促进，彻底水解生成 Al(OH)₃↓。Al³⁺ + 3AlO₂⁻ + 6H₂O → 4Al(OH)₃↓：Al 守恒 1+3=4，O 守恒 3×2+6=12=4×3，电荷 +3−3=0。",
+      "application": "解释 Al³⁺ 与 AlO₂⁻ 不能大量共存；是离子共存判断题的高频考点。",
+      "safety": "铝盐与偏铝酸盐溶液均有刺激性，操作时佩戴护目镜和手套。",
+      "extension": "这是\"双水解彻底进行\"的经典例子：由于生成难溶的 Al(OH)₃，水解平衡不断右移。类似的还有 Al³⁺ 与 CO₃²⁻/HCO₃⁻/S²⁻/AlO₂⁻ 等（生成 Al(OH)₃ + 气体），以及 NH₄⁺ 与 SiO₃²⁻/AlO₂⁻ 等。注意与 Al³⁺ 和弱酸酸式根的反应区分产物。新教材中偏铝酸根常写作 [Al(OH)₄]⁻，本条按教材常用 AlO₂⁻ 写法。"
+    }
+  },
+  {
+    "id": "nh4-al02-double-hydrolysis",
+    "type": "复分解",
+    "reactants": [
+      "N",
+      "H",
+      "Al",
+      "O"
+    ],
+    "product": "Al(OH)₃↓ + NH₃↑",
+    "productName": "氢氧化铝和氨气",
+    "equation": "NH₄⁺ + AlO₂⁻ + H₂O → Al(OH)₃↓ + NH₃↑",
+    "condition": "常温",
+    "ionicEquation": "NH₄⁺ + AlO₂⁻ + H₂O → Al(OH)₃↓ + NH₃↑",
+    "description": "铵根离子与偏铝酸根发生相互促进的双水解，生成氢氧化铝沉淀和氨气。",
+    "phenomenon": "含 NH₄⁺ 的溶液与偏铝酸盐溶液混合，产生白色胶状沉淀（氢氧化铝），并放出有刺激性气味的气体（氨气，可使湿润红色石蕊试纸变蓝）。",
+    "safety": "氨气有刺激性气味，须在通风橱中操作；铵盐与偏铝酸盐溶液避免直接接触皮肤。",
+    "relatedReactions": [
+      "naalo2-co2-aloh3"
+    ],
+    "explanation": {
+      "principle": "NH₄⁺ 水解显酸性（提供 H⁺），AlO₂⁻ 水解显碱性（结合 H⁺ 生成 Al(OH)₃），两者相互促进使水解彻底：NH₄⁺ + AlO₂⁻ + H₂O → Al(OH)₃↓ + NH₃↑。N、Al 各守恒 1，O 守恒 2+1=3，H 守恒 4+2=6=3+3，电荷 +1−1=0。",
+      "application": "离子共存判断的高频考点：NH₄⁺ 与 AlO₂⁻ 因双水解不能大量共存。",
+      "safety": "氨气有刺激性气味，须在通风橱中操作；铵盐与偏铝酸盐溶液避免直接接触皮肤。",
+      "extension": "与 Al³⁺ + AlO₂⁻ 双水解对比：两者都生成 Al(OH)₃，但本条还放出 NH₃↑。NH₄⁺ 的双水解对象还有 SiO₃²⁻、CO₃²⁻（部分）等。注意 NH₄⁺ 与 AlO₂⁻ 混合可能先生成 Al(OH)₃ 和 NH₃·H₂O，加热或浓度大时逸出 NH₃↑，教材按本式书写。"
+    }
+  },
+  {
+    "id": "si-hf",
+    "type": "置换",
+    "reactants": [
+      "Si",
+      "H",
+      "F"
+    ],
+    "product": "SiF₄↑ + H₂↑",
+    "productName": "四氟化硅和氢气",
+    "equation": "Si + 4HF → SiF₄↑ + 2H₂↑",
+    "condition": "常温",
+    "description": "硅与氢氟酸反应，生成四氟化硅气体和氢气。",
+    "phenomenon": "硅片在氢氟酸中逐渐溶解，表面产生气泡（SiF₄ 与 H₂），SiF₄ 遇空气与水蒸气会形成白雾。",
+    "safety": "氢氟酸（HF）剧毒、强腐蚀，能深入组织造成深层灼伤并致低钙血症，须在通风橱内用塑料容器操作，佩戴防酸手套与护目镜；皮肤接触立即用大量流动清水冲洗至少15分钟，涂葡萄糖酸钙凝胶并就医。",
+    "relatedReactions": [
+      "sio2-hf-sif4",
+      "f-si"
+    ],
+    "explanation": {
+      "principle": "硅单质与氢氟酸反应：Si 被氧化（0→+4 价，生成 SiF₄），HF 中的 H⁺ 被还原为 H₂（+1→0 价）。Si + 4HF → SiF₄↑ + 2H₂↑：Si 失 4e⁻，4 个 H⁺ 得 4e⁻ 生成 2H₂，电子守恒。",
+      "application": "半导体工业中氢氟酸用于硅片清洗与刻蚀，去除表面氧化层。",
+      "safety": "氢氟酸（HF）剧毒、强腐蚀，能深入组织造成深层灼伤并致低钙血症，须在通风橱内用塑料容器操作，佩戴防酸手套与护目镜；皮肤接触立即用大量流动清水冲洗至少15分钟，涂葡萄糖酸钙凝胶并就医。",
+      "extension": "高频易混点：Si + 4HF → SiF₄↑ + 2H₂↑（置换，生成氢气）与 SiO₂ + 4HF → SiF₄↑ + 2H₂O（复分解，生成水）产物不同——前者是硅单质，后者是二氧化硅。氢氟酸是唯一能腐蚀玻璃/二氧化硅的酸，故须用塑料容器盛装。"
+    }
+  },
+  {
+    "id": "na-cuso4-solution",
+    "type": "置换",
+    "reactants": [
+      "Na",
+      "Cu",
+      "S",
+      "O",
+      "H"
+    ],
+    "product": "Cu(OH)₂↓ + Na₂SO₄ + H₂↑",
+    "productName": "氢氧化铜、硫酸钠和氢气",
+    "equation": "2Na + CuSO₄ + 2H₂O → Cu(OH)₂↓ + Na₂SO₄ + H₂↑",
+    "condition": "常温（钠投入硫酸铜溶液）",
+    "description": "钠投入硫酸铜溶液时，先与水反应生成 NaOH 和 H₂，生成的 NaOH 再与 CuSO₄ 反应生成氢氧化铜沉淀。",
+    "phenomenon": "钠浮在液面上熔成小球、四处游动并发出嘶嘶声（放出 H₂），溶液中同时产生蓝色絮状沉淀（氢氧化铜）。",
+    "safety": "钠与水反应剧烈放热并放出易燃氢气，须取小块钠、在通风橱内远离火源操作，佩戴护目镜。",
+    "relatedReactions": [
+      "edu-na-h2o"
+    ],
+    "explanation": {
+      "principle": "钠极活泼，投入盐溶液时先与水反应：2Na + 2H₂O → 2NaOH + H₂↑；生成的 NaOH 再与 CuSO₄ 复分解：2NaOH + CuSO₄ → Cu(OH)₂↓ + Na₂SO₄。两式相加消去 NaOH，得总式 2Na + CuSO₄ + 2H₂O → Cu(OH)₂↓ + Na₂SO₄ + H₂↑。",
+      "application": "解释活泼金属（K、Ca、Na）与盐溶液反应的一般规律——不能置换出盐中的金属，而是先与水反应。",
+      "safety": "钠与水反应剧烈放热并放出易燃氢气，须取小块钠、在通风橱内远离火源操作，佩戴护目镜。",
+      "extension": "极其经典的易错题：钠投入 CuSO₄ 溶液**不会**置换出红色的铜（2Na + CuSO₄ → Cu + Na₂SO₄ 是错误写法），而是生成蓝色 Cu(OH)₂ 沉淀和 H₂。规律：K、Ca、Na 等极活泼金属与盐溶液反应，先与水生成碱和 H₂，再看碱是否与盐反应。若盐是 NaCl 等不与碱反应的，则只看到钠与水反应的现象。"
+    }
+  },
+  {
+    "id": "c6h5oh-nitration",
+    "type": "取代",
+    "reactants": [
+      "C",
+      "H",
+      "O",
+      "N"
+    ],
+    "product": "C₆H₂(NO₂)₃OH↓ + H₂O",
+    "productName": "2,4,6-三硝基苯酚（苦味酸）和水",
+    "equation": "C₆H₅OH + 3HNO₃(浓) → C₆H₂(NO₂)₃OH↓ + 3H₂O",
+    "condition": "浓硫酸催化、常温",
+    "description": "苯酚与浓硝酸发生硝化反应，生成 2,4,6-三硝基苯酚（苦味酸，黄色炸药）。",
+    "phenomenon": "苯酚与浓硝酸反应生成黄色晶体沉淀（苦味酸）。",
+    "safety": "苦味酸是烈性炸药，受热、摩擦或撞击可爆炸；浓硝酸、浓硫酸强腐蚀强氧化，须在通风橱内低温操作，避免撞击，产物少量制备并妥善保存。",
+    "relatedReactions": [
+      "c6h5oh-br2-c6h3br3oh",
+      "c6h6-hno3-c6h5no2",
+      "organic-c7h8-hno3-tnt"
+    ],
+    "explanation": {
+      "principle": "酚羟基强烈活化苯环，使邻、对位氢极易被硝基取代。苯酚与浓硝酸反应，苯环上 2、4、6 位三个氢被 —NO₂ 取代，生成 2,4,6-三硝基苯酚。C₆H₅OH + 3HNO₃ → C₆H₂(NO₂)₃OH + 3H₂O，原子守恒。",
+      "application": "制取苦味酸（2,4,6-三硝基苯酚），用作炸药和染料；体现酚羟基对苯环的活化作用。",
+      "safety": "苦味酸是烈性炸药，受热、摩擦或撞击可爆炸；浓硝酸、浓硫酸强腐蚀强氧化，须在通风橱内低温操作，避免撞击，产物少量制备并妥善保存。",
+      "extension": "与苯的硝化对比：苯硝化需浓硝酸+浓硫酸并加热，只引入一个硝基；苯酚因 —OH 活化苯环，用浓硝酸即可一次引入三个硝基（邻对位），条件更温和。稀硝酸硝化苯酚主要得邻/对硝基苯酚混合物。苦味酸酸性比苯酚强得多（三个硝基的吸电子效应）。注意苦味酸干燥时有爆炸危险。"
+    }
+  },
+  {
+    "id": "fe3-so2",
+    "type": "氧化还原",
+    "reactants": [
+      "Fe",
+      "S",
+      "O",
+      "H"
+    ],
+    "product": "Fe²⁺ + SO₄²⁻ + H⁺",
+    "productName": "亚铁离子、硫酸根和氢离子",
+    "equation": "2Fe³⁺ + SO₂ + 2H₂O → 2Fe²⁺ + SO₄²⁻ + 4H⁺",
+    "condition": "常温（水溶液中）",
+    "ionicEquation": "2Fe³⁺ + SO₂ + 2H₂O → 2Fe²⁺ + SO₄²⁻ + 4H⁺",
+    "description": "三价铁离子氧化二氧化硫，自身被还原为亚铁离子，体现 SO₂ 的还原性。",
+    "phenomenon": "黄色的 Fe³⁺ 溶液通入 SO₂ 后变为浅绿色（Fe²⁺），SO₂ 被氧化为硫酸根。",
+    "safety": "SO₂ 有毒、刺激呼吸道，须在通风橱中操作；铁盐溶液有腐蚀性。",
+    "relatedReactions": [
+      "fecl3-ki-fecl2-i2",
+      "fe-o",
+      "so2-o2-so3"
+    ],
+    "explanation": {
+      "principle": "Fe³⁺ 有氧化性（+3→+2 价），SO₂ 中 S 有还原性（+4→+6 价，生成 SO₄²⁻）。2 个 Fe³⁺ 各得 1e⁻ 共 2e⁻，1 个 S 失 2e⁻，电子守恒。配平：2Fe³⁺ + SO₂ + 2H₂O → 2Fe²⁺ + SO₄²⁻ + 4H⁺（Fe2、S1、O4、H4 守恒，电荷左 +6 = 右 +4−2+4=+6）。",
+      "application": "解释 Fe³⁺ 与 SO₂ 不能共存；用于检验 SO₂ 的还原性。",
+      "safety": "SO₂ 有毒、刺激呼吸道，须在通风橱中操作；铁盐溶液有腐蚀性。",
+      "extension": "体现 SO₂ 还原性的经典离子反应：SO₂ 还能使酸性 KMnO₄、溴水褪色（被氧化为 SO₄²⁻）。Fe³⁺  oxidation SO₂ 说明氧化性强弱 Fe³⁺ > SO₄²⁻/SO₂ 电对。此反应也解释为什么 FeCl₃ 溶液可用于吸收 SO₂。"
+    }
+  },
+  {
+    "id": "fe3-s2",
+    "type": "氧化还原",
+    "reactants": [
+      "Fe",
+      "S"
+    ],
+    "product": "Fe²⁺ + S↓",
+    "productName": "亚铁离子和硫单质",
+    "equation": "2Fe³⁺ + S²⁻ → 2Fe²⁺ + S↓",
+    "condition": "常温（水溶液中）",
+    "ionicEquation": "2Fe³⁺ + S²⁻ → 2Fe²⁺ + S↓",
+    "description": "三价铁离子氧化硫离子，生成亚铁离子和硫单质沉淀。",
+    "phenomenon": "黄色 Fe³⁺ 溶液与无色 S²⁻ 溶液混合，生成淡黄色沉淀（硫单质），溶液变为浅绿色（Fe²⁺）。",
+    "safety": "硫化物（如 H₂S、Na₂S）有毒、有臭鸡蛋气味，须在通风橱中操作；铁盐溶液有腐蚀性。",
+    "relatedReactions": [
+      "fecl3-ki-fecl2-i2",
+      "fecl3-fe-fecl2"
+    ],
+    "explanation": {
+      "principle": "Fe³⁺ 有氧化性（+3→+2 价），S²⁻ 有强还原性（−2→0 价，生成 S↓）。2 个 Fe³⁺ 各得 1e⁻ 共 2e⁻，1 个 S²⁻ 失 2e⁻，电子守恒：2Fe³⁺ + S²⁻ → 2Fe²⁺ + S↓（Fe2、S1 守恒，电荷左 +6−2=+4 = 右 +4）。",
+      "application": "解释 Fe³⁺ 与 S²⁻ 不能大量共存；用于理解 Fe³⁺ 的氧化性。",
+      "safety": "硫化物（如 H₂S、Na₂S）有毒、有臭鸡蛋气味，须在通风橱中操作；铁盐溶液有腐蚀性。",
+      "extension": "与 Fe³⁺ 氧化 I⁻（2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂）同理，都是 Fe³⁺ 氧化负一/负二价阴离子。注意 Fe³⁺ 与 S²⁻ 相遇**不会**生成 Fe₂S₃ 沉淀（Fe₂S₃ 在水中不稳定），而是发生氧化还原生成 S 和 Fe²⁺；这与 Fe³⁺ 与 OH⁻ 生成 Fe(OH)₃ 的复分解不同。"
+    }
   }
 ]
