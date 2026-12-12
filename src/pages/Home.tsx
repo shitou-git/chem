@@ -207,7 +207,7 @@ export default function Home() {
     if (foundReactions.length > 0) {
       setSearchResult(null);
 
-      const isTypeSearch = ["化合", "分解", "置换", "复分解", "氧化还原", "其他", "氧化", "还原"].includes(query.trim());
+      const isTypeSearch = [...REACTION_TYPES, "氧化", "还原", "配位", "配合", "消除", "聚合"].includes(query.trim());
       if (isTypeSearch) {
         reset();
         setSearchOverride(true);

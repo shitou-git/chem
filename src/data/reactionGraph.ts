@@ -76,6 +76,8 @@ function getTypeColor(type: ReactionType): string {
     "消去": "#fb7185",
     "加聚": "#c084fc",
     "缩聚": "#e879f9",
+    "络合": "#2dd4bf",
+    "酯化": "#facc15",
     "其他": "#94a3b8",
   };
   return colors[type] || "#94a3b8";

@@ -13,6 +13,8 @@ export type ReactionType =
   | "消去"
   | "加聚"
   | "缩聚"
+  | "络合"
+  | "酯化"
   | "其他";
 
 const ReactionTypeEnum = z.enum([
@@ -27,6 +29,8 @@ const ReactionTypeEnum = z.enum([
   "消去",
   "加聚",
   "缩聚",
+  "络合",
+  "酯化",
   "其他",
 ]);
 
@@ -199,6 +203,10 @@ export function searchReactions(query: string, strictProductOnly: boolean = fals
     "加聚": "加聚",
     "聚合": "加聚",
     "缩聚": "缩聚",
+    "络合": "络合",
+    "配位": "络合",
+    "配合": "络合",
+    "酯化": "酯化",
     "其他": "其他",
   };
   if (trimmed in typeKeywords) {
@@ -265,6 +273,8 @@ export const REACTION_TYPES: ReactionType[] = [
   "消去",
   "加聚",
   "缩聚",
+  "络合",
+  "酯化",
   "其他",
 ];
 

@@ -4398,7 +4398,7 @@
   },
   {
     "id": "mg3n2-h2o-mgoh2-nh3",
-    "type": "其他",
+    "type": "水解",
     "reactants": [
       "Mg",
       "N",
@@ -5821,7 +5821,7 @@
   },
   {
     "id": "ch3cooh-c2h5oh-ester",
-    "type": "其他",
+    "type": "酯化",
     "reactants": [
       "C",
       "H",
@@ -6715,7 +6715,7 @@
   },
   {
     "id": "sio2-caco3-casio3-co2",
-    "type": "其他",
+    "type": "复分解",
     "reactants": [
       "Si",
       "O",
@@ -6741,7 +6741,7 @@
   },
   {
     "id": "sio2-na2co3-na2sio3-co2",
-    "type": "其他",
+    "type": "复分解",
     "reactants": [
       "Si",
       "O",
@@ -7693,7 +7693,7 @@
   },
   {
     "id": "ch3cooc2h5-naoh-ch3coona",
-    "type": "其他",
+    "type": "水解",
     "reactants": [
       "C",
       "H",
@@ -7743,7 +7743,7 @@
   },
   {
     "id": "c6h6-hno3-c6h5no2",
-    "type": "其他",
+    "type": "取代",
     "reactants": [
       "C",
       "H",
@@ -7844,7 +7844,7 @@
   },
   {
     "id": "c6h12o6-fermentation",
-    "type": "其他",
+    "type": "分解",
     "reactants": [
       "C",
       "H",
@@ -8723,7 +8723,7 @@
   },
   {
     "id": "nh4no3-explode",
-    "type": "其他",
+    "type": "分解",
     "reactants": [
       "N",
       "H",
@@ -8780,7 +8780,7 @@
   },
   {
     "id": "ca3p2-h2o-caph2",
-    "type": "其他",
+    "type": "水解",
     "reactants": [
       "Ca",
       "P",
@@ -9431,7 +9431,7 @@
   },
   {
     "id": "phet-ch4-h2o-reform",
-    "type": "其他",
+    "type": "氧化还原",
     "reactants": [
       "C",
       "H",
@@ -9458,7 +9458,7 @@
   },
   {
     "id": "phet-c2h6-cl2-sub",
-    "type": "其他",
+    "type": "取代",
     "reactants": [
       "C",
       "H",
@@ -9483,7 +9483,7 @@
   },
   {
     "id": "phet-ch4-s-cs2-h2s",
-    "type": "其他",
+    "type": "氧化还原",
     "reactants": [
       "C",
       "H",
@@ -9509,7 +9509,7 @@
   },
   {
     "id": "phet-co-disprop",
-    "type": "其他",
+    "type": "氧化还原",
     "reactants": [
       "C",
       "O"
@@ -12998,7 +12998,7 @@
   },
   {
     "id": "silver-ammonia-dissolution",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "Ag",
       "N",
@@ -13488,7 +13488,7 @@
   },
   {
     "id": "organic-hcooh-c2h5oh",
-    "type": "其他",
+    "type": "酯化",
     "reactants": [
       "C",
       "H",
@@ -13860,7 +13860,7 @@
   },
   {
     "id": "organic-protein-biuret",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "C",
       "H",
@@ -14461,7 +14461,7 @@
   },
   {
     "id": "complex-ag-nh3-formation",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "Ag",
       "N",
@@ -14492,7 +14492,7 @@
   },
   {
     "id": "complex-ag-nh3-destruction",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "Ag",
       "N",
@@ -14523,7 +14523,7 @@
   },
   {
     "id": "complex-cu-nh3-formation",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "Cu",
       "N",
@@ -14553,7 +14553,7 @@
   },
   {
     "id": "complex-cu-nh3-destruction",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "Cu",
       "N",
@@ -14639,7 +14639,7 @@
   },
   {
     "id": "complex-fe-scn",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "Fe",
       "K",
@@ -14667,7 +14667,7 @@
   },
   {
     "id": "complex-cu-tartrate-fehlings",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "Cu",
       "O",
@@ -14695,7 +14695,7 @@
   },
   {
     "id": "complex-cocl2-hydrate",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "Co",
       "Cl",
@@ -14721,7 +14721,7 @@
   },
   {
     "id": "complex-zn-nh3",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "Zn",
       "N",
@@ -14748,7 +14748,7 @@
   },
   {
     "id": "complex-ni-nh3",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "Ni",
       "N",
@@ -14775,7 +14775,7 @@
   },
   {
     "id": "complex-ca-edta",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "Ca",
       "C",
@@ -14802,7 +14802,7 @@
   },
   {
     "id": "complex-fe-edta",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "Fe",
       "C",
@@ -14829,7 +14829,7 @@
   },
   {
     "id": "complex-hg-i2-nessler",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "Hg",
       "I",
@@ -14857,7 +14857,7 @@
   },
   {
     "id": "complex-agcl-dissolve",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "Ag",
       "Cl",
@@ -14884,7 +14884,7 @@
   },
   {
     "id": "complex-ni-dmg",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "Ni",
       "C",
@@ -14911,7 +14911,7 @@
   },
   {
     "id": "complex-al-f-cryolite",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "Al",
       "F",
@@ -15364,7 +15364,7 @@
   },
   {
     "id": "phenol-fecl3",
-    "type": "其他",
+    "type": "络合",
     "reactants": [
       "C",
       "H",
