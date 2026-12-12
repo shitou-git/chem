@@ -49,9 +49,11 @@ export default function AIExplainModal({
 
   const totalSteps = inquiry ? (inquiry.hasPredict ? 3 : 2) : 0;
   const steps = inquiry
-    ? inquiry.hasPredict
-      ? ["先猜一猜", "课本结论", "反应解释"]
-      : ["课本结论", "反应解释"]
+    ? [
+        ...(inquiry.hasPredict ? ["先猜一猜"] : []),
+        inquiry.textbook.fromTextbook ? "课本结论" : "结论 · 对照",
+        "反应解释",
+      ]
     : [];
 
   // 每次打开重置探究状态
@@ -248,7 +250,7 @@ export default function AIExplainModal({
               {/* 课本结论步 */}
               {step === (inquiry.hasPredict ? 1 : 0) && (
                 <div className="animate-fade-in">
-                  <PaneHead icon={<BookOpen className="h-4 w-4" />} title="课本结论 · 对照" color="text-plum-400" />
+                  <PaneHead icon={<BookOpen className="h-4 w-4" />} title={inquiry.textbook.fromTextbook ? "课本结论 · 对照" : "结论 · 对照"} color="text-plum-400" />
                   <div className="relative mb-5 rounded-xl border border-darkroom-700 border-l-2 border-l-amber-400 bg-darkroom-950/60 p-4">
                     <span className="absolute left-2 top-1 font-serif text-2xl text-amber-400/25">"</span>
                     <p className="text-sm leading-loose text-darkroom-300">{inquiry.textbook.quote}</p>
@@ -256,11 +258,11 @@ export default function AIExplainModal({
                     <div className="mt-2 border-l-2 border-darkroom-700 pl-3 text-[11px] text-darkroom-500">
                       {inquiry.textbook.fromTextbook
                         ? "页码按人教版教材标注；不同版本 / 印次页码可能不同，请以手头教材为准。"
-                        : "本条为拓展反应，结论根据内置反应资料整理，非课本原文；以教材和教师讲解为准。"}
+                        : "以上结论由内置反应资料整理，非课本原文；以教材和教师讲解为准。"}
                     </div>
                   </div>
                   <div className="mb-5 flex flex-wrap items-center gap-3 rounded-xl border border-teal-500/25 bg-teal-400/5 px-4 py-3">
-                    <span className="text-[11px] text-teal-400">文字表达式</span>
+                    <span className="text-[11px] text-teal-400">{inquiry.textbook.fromTextbook ? "文字表达式" : "化学方程式"}</span>
                     <span className="font-mono text-sm text-darkroom-100">{inquiry.textbook.expr}</span>
                   </div>
                   <h4 className="mb-2 text-sm font-semibold text-plum-400">▸ 结论解读</h4>

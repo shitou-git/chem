@@ -1,5 +1,5 @@
 import { VIRTUAL_LABS, type VirtualLabExperiment } from "./virtualLab";
-import type { ChemicalReaction } from "./reactions";
+import type { ChemicalReaction, GradeLevel } from "./reactions";
 
 /**
  * 探究式反应解释的数据层。
@@ -120,14 +120,32 @@ function fromVirtualLab(lab: VirtualLabExperiment): InquiryConfig {
 }
 
 /** 没有课本探究数据的反应：生成诚实的简版配置（不编造课本页码/原文） */
+
+/**
+ * 各学段对应的教材体系。
+ * 仅用于标注"参考资料体系"，不声称是课本原文，也不编造页码与章节。
+ */
+const TEXTBOOK_SYSTEM: Record<GradeLevel, string> = {
+  初中: "人教版九年级化学",
+  高中: "人教版高中化学（必修 · 选择性必修）",
+  大学: "大学《无机化学》《分析化学》教材",
+};
+
+/** 按反应的学段标签拼出资料体系，例如「高中 + 大学」→ 两套教材并列 */
+function textbookRefFor(grades?: GradeLevel[]): string {
+  const list: GradeLevel[] = grades && grades.length > 0 ? grades : ["高中"];
+  return list.map((g) => TEXTBOOK_SYSTEM[g]).join(" / ");
+}
+
 function fromReaction(reaction: ChemicalReaction): InquiryConfig {
+  const refs = textbookRefFor(reaction.grades);
   return {
     reactionId: reaction.id,
     tier: "拓展反应",
     hasPredict: false,
     predict: null,
     textbook: {
-      src: `根据内置反应资料整理 · 人教版九年级化学为参考体系`,
+      src: `${refs}（拓展反应，内置资料整理）`,
       quote: reaction.description || reaction.phenomenon || "",
       expr: reaction.equation,
       why: reaction.explanation?.principle || reaction.description || "",
