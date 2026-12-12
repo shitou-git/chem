@@ -47,7 +47,7 @@ export interface InquiryConfig {
   visual: string;
 }
 
-/** 6 个课本必做实验对应的专属精细场景 */
+/** 课本必做 + 经典实验对应的专属写实时序场景 */
 const DEDICATED_SCENES: Record<string, string> = {
   "mg-o": "mg",
   "s-o": "s",
@@ -56,6 +56,10 @@ const DEDICATED_SCENES: Record<string, string> = {
   "cu-o": "cu",
   "h-o": "h",
   "nacl-agno3-agcl": "agcl",
+  // 经典实验：与写实原型 6 实验对齐
+  "edu-co2-caoh2": "co2",
+  "double-naoh-hcl": "acid",
+  "decomp-kmno4": "o2",
 };
 
 /** 拓展反应的通用场景：按方程式/现象关键词选择最贴近的动画 */

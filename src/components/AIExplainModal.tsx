@@ -250,7 +250,7 @@ export default function AIExplainModal({
               {step === (inquiry.hasPredict ? 1 : 0) && (
                 <div className="animate-fade-in">
                   <PaneHead icon={<Eye className="h-4 w-4" />} title="动手做 · 观察现象" color="text-sky-400" />
-                  <div className="grid gap-5 md:grid-cols-[240px_1fr]">
+                  <div className="grid gap-5 md:grid-cols-[minmax(0,340px)_1fr]">
                     <InquiryScene visual={inquiry.visual} />
                     <div>
                       <h4 className="mb-2 flex items-center gap-2 text-sm font-semibold text-sky-400">◈ 实验现象</h4>
@@ -258,7 +258,7 @@ export default function AIExplainModal({
                         {phenomenon || inquiry.textbook.quote}
                       </p>
                       <span className="mt-3 inline-block rounded-md bg-sky-500/10 px-2 py-1 text-[11px] text-sky-300">
-                        SVG 矢量场景 · 短动画 · 无 3D 引擎
+                        写实时序动画 · 可点阶段 / 自动播放 · SVG 矢量
                       </span>
                     </div>
                   </div>
