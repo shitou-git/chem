@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { X, Lightbulb, Factory, Shield, BookOpen, Database, FlaskConical, HelpCircle, Eye, ArrowRight, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getInquiryForReaction, type InquiryConfig } from "@/data/inquiryLab";
-import InquiryScene from "./InquiryScene";
+import LottieScene from "./LottieScene";
 
 interface AIExplainModalProps {
   isOpen: boolean;
@@ -251,14 +251,14 @@ export default function AIExplainModal({
                 <div className="animate-fade-in">
                   <PaneHead icon={<Eye className="h-4 w-4" />} title="动手做 · 观察现象" color="text-sky-400" />
                   <div className="grid gap-5 md:grid-cols-[minmax(0,340px)_1fr]">
-                    <InquiryScene visual={inquiry.visual} />
+                    <LottieScene visual={inquiry.visual} />
                     <div>
                       <h4 className="mb-2 flex items-center gap-2 text-sm font-semibold text-sky-400">◈ 实验现象</h4>
                       <p className="rounded-lg border border-darkroom-700 border-l-2 border-l-sky-400 bg-darkroom-950/60 p-3 text-sm leading-loose text-darkroom-100">
                         {phenomenon || inquiry.textbook.quote}
                       </p>
                       <span className="mt-3 inline-block rounded-md bg-sky-500/10 px-2 py-1 text-[11px] text-sky-300">
-                        写实时序动画 · 可点阶段 / 自动播放 · SVG 矢量
+                        Lottie 写实时序动画 · 可点阶段 / 自动播放 · 矢量渲染
                       </span>
                     </div>
                   </div>

@@ -60,13 +60,36 @@ const DEDICATED_SCENES: Record<string, string> = {
   "edu-co2-caoh2": "co2",
   "double-naoh-hcl": "acid",
   "decomp-kmno4": "o2",
+  // 固体受热分解放气（碳酸盐等）：用「加热+导管+石灰水」场景，避免被"浑浊"误判为沉淀
+  "decomp-mgco3": "heat",
 };
 
-/** 拓展反应的通用场景：按方程式/现象关键词选择最贴近的动画 */
+/**
+ * 拓展反应的通用场景：按反应类型 + 关键词选择最贴近的动画。
+ *
+ * 判定顺序很关键：
+ *  1. 先判"受热分解放气"——分解反应且带 ↑ 且有加热/受热条件，
+ *     即便现象里出现"石灰水变浑浊"，也必须用加热场景，不能当沉淀。
+ *  2. 再判沉淀、气体、变色、燃烧。
+ */
 function pickGenericScene(reaction: ChemicalReaction): string {
   const text = (reaction.equation || "") + (reaction.phenomenon || "");
-  if (/↓|沉淀|析出|凝乳|浑浊/.test(text)) return "precip";
-  if (/↑|气泡|气体|放出/.test(text)) return "gas";
+  const condition = reaction.condition || "";
+  const gasOut = /↑|气体|放出|生成气/.test(text);
+
+  // 1. 受热分解产生气体 -> 加热分解放气装置（优先级最高）
+  if (
+    reaction.type === "分解" &&
+    gasOut &&
+    /加热|受热|高温|煅烧|△|灼烧/.test(condition + (reaction.phenomenon || ""))
+  ) {
+    return "heat";
+  }
+
+  // 2. 沉淀：注意"变浑浊"若来自气体检验（含 ↑）已由上面拦下
+  if (/↓|沉淀|析出|凝乳/.test(text)) return "precip";
+  if (/浑浊/.test(text) && !gasOut) return "precip";
+  if (gasOut) return "gas";
   if (/变(蓝|红|紫|黄|黑|色)|褪色|颜色|由.*变/.test(reaction.phenomenon || "")) return "color";
   if (/燃烧|火焰|白光|火星|点燃|耀眼/.test(text)) return "burn";
   return "generic";

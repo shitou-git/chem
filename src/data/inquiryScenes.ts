@@ -505,6 +505,15 @@ SCENES.h = makeGeneric("h", "氢气在空气中燃烧", "2H₂ + O₂ → 2H₂O
     <path d="M116 92 q44 12 88 0 v22 q0 16 -44 16 q-44 0 -44 -16 z" fill="url(#iq-glass)" stroke="#9fb6d4" stroke-width="1.2"/>
     ${Array.from({ length: 12 }, (_, i) => `<circle class="iq-droplet" cx="${126 + (i % 6) * 12}" cy="${100 + Math.floor(i / 6) * 12}" r="2.4" fill="#cfefff" style="--dl:${(i * 0.25).toFixed(2)}s"/>`).join("")}`);
 
+/** 受热分解放气（如 MgCO₃ 受热分解）：大试管 + 酒精灯 + 导管 + 石灰水 */
+SCENES.heat = makeGeneric("heat", "固体受热分解", "受热分解 → 气体", "大试管 · 酒精灯 · 导管 · 石灰水", [
+  { label: "准备", desc: "把白色固体装入大试管，连接<b>导气管</b>，末端伸入澄清石灰水。" },
+  { label: "加热", desc: "用酒精灯<b>外焰</b>加热试管底部的固体。" },
+  { label: "固体变化", desc: "白色固体受热分解，生成<b>新的固体粉末</b>。" },
+  { label: "气体检验", desc: "产生的气体通入石灰水，试管内出现<b>气泡</b>。" },
+  { label: "结论", desc: "石灰水<b>变浑浊</b>，证明生成了二氧化碳。" },
+], () => `${ENV}${shadow(150, 70)}`);
+
 /** 完整 SVG（含 defs + 场景），供 InquiryScene 注入 */
 export function sceneSvg(scene: SceneDef): string {
   return `${DEFS}${scene.svg()}`;
