@@ -60,7 +60,7 @@ export default function ReactionStage() {
       : "";
 
   const displayMessage = isGradeMode
-    ? `按学段浏览：${gradeFilter}　·　共 ${displayedReactions.length} 条反应`
+    ? `按学段浏览：${gradeFilter} · 共 ${displayedReactions.length} 条反应`
     : message;
 
   return (
