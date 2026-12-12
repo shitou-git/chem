@@ -1,0 +1,393 @@
+/* 实验演示舞台：与项目 darkroom 主题一致的深色仪器示意 */
+
+.ed-root {
+  --ed-line: #1d2b3d;
+  --ed-panel: #0d1622;
+  --ed-ink: #e7eef8;
+  --ed-muted: #8fa2b8;
+  --ed-dim: #6b7f96;
+  --ed-amber: #f5a524;
+  --ed-teal: #2dd4bf;
+}
+
+/* ---------------- 版式 ---------------- */
+.ed-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .ed-board { grid-template-columns: 1fr; }
+}
+
+.ed-stage {
+  border: 1px solid var(--ed-line);
+  border-radius: 12px;
+  background: var(--ed-panel);
+  padding: 10px 10px 9px;
+  min-width: 0;
+}
+
+.ed-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ed-chip {
+  font-size: 10.5px;
+  color: #9fb3c9;
+  background: #132133;
+  border: 1px solid #21344a;
+  padding: 2px 8px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.ed-chip.warm {
+  color: #f3c98b;
+  background: #241c10;
+  border-color: #3b2c16;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- 舞台 ---------------- */
+.ed-viewer {
+  position: relative;
+  border: 1px solid #16222f;
+  border-radius: 10px;
+  overflow: hidden;
+  background: radial-gradient(520px 260px at 50% 12%, #0f1b28 0%, #080e16 70%);
+}
+.ed-viewer svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ed-lbl {
+  font-family: inherit;
+  font-size: 9.5px;
+  fill: #6f8299;
+  text-anchor: middle;
+  letter-spacing: 0.2px;
+}
+
+/* ---------------- 步骤说明 ---------------- */
+.ed-hint {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin-top: 9px;
+  padding: 9px 11px;
+  background: #0d1723;
+  border: 1px solid #1b2941;
+  border-left: 2px solid var(--ed-amber);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #c3d3e4;
+  min-height: 56px;
+}
+.ed-hint b {
+  color: var(--ed-amber);
+  font-weight: 600;
+  flex: 0 0 auto;
+}
+
+/* ---------------- 控制条 ---------------- */
+.ed-ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  margin-top: 9px;
+}
+.ed-ctrl button {
+  border: 1px solid #26384d;
+  background: #111d2b;
+  color: #cddbea;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.16s;
+  font-family: inherit;
+}
+.ed-ctrl button:hover {
+  border-color: #3a5470;
+  background: #152439;
+}
+.ed-ctrl button.ed-primary {
+  background: linear-gradient(180deg, #ffbf4d, #f09b12);
+  border-color: #e39a12;
+  color: #221704;
+  font-weight: 700;
+  min-width: 104px;
+}
+.ed-ctrl button.ed-primary:hover { filter: brightness(1.06); }
+.ed-progress {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: var(--ed-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- 步骤列表 ---------------- */
+.ed-steps {
+  border: 1px solid var(--ed-line);
+  border-radius: 12px;
+  background: var(--ed-panel);
+  padding: 11px 10px;
+  min-width: 0;
+}
+.ed-steps-title {
+  margin: 0 0 9px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: #7f93a9;
+  text-transform: uppercase;
+}
+.ed-steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ed-steps li {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  padding: 7px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: #0d1621;
+  transition: 0.2s;
+}
+.ed-steps li:hover { background: #111c29; }
+.ed-steps li .n {
+  flex: 0 0 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: #1a2738;
+  color: #7f93a9;
+  transition: 0.2s;
+}
+.ed-steps li .t {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #c9d8e8;
+}
+.ed-steps li.done { border-color: #1d2c3d; }
+.ed-steps li.done .n { background: #17303f; color: #5f9fbd; }
+.ed-steps li.done .t { color: #a9bccd; }
+.ed-steps li.active {
+  background: linear-gradient(180deg, #1b2a14, #141f10);
+  border-color: #4b6b23;
+  box-shadow: inset 0 0 0 1px rgba(245, 165, 36, 0.12);
+}
+.ed-steps li.active .n { background: var(--ed-amber); color: #241803; }
+.ed-steps li.active .t { color: #ffc861; }
+
+/* ================= 通用状态 ================= */
+.ed-viewer .ed-lamp-flame {
+  opacity: 0;
+  transition: opacity 0.35s;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.ed-viewer.lit .ed-lamp-flame {
+  opacity: 1;
+  animation: edFlick 1.15s ease-in-out infinite;
+}
+
+/* 燃烧匙下移进入集气瓶 */
+.ed-viewer .ed-spoon { transition: transform 0.95s cubic-bezier(0.4, 0.05, 0.3, 1); }
+.ed-viewer.insert .ed-spoon,
+.ed-viewer.burning .ed-spoon { transform: translateY(62px); }
+
+/* 物质燃烧火焰 */
+.ed-viewer .ed-flame {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  transition: opacity 0.3s;
+}
+.ed-viewer.burning .ed-flame,
+.ed-viewer.flame .ed-flame {
+  opacity: 1;
+  animation: edFlick 1.1s ease-in-out infinite;
+}
+
+/* 红热（铁丝燃烧无明焰） */
+.ed-viewer .ed-hot { opacity: 0; transition: opacity 0.4s; transform-box: fill-box; transform-origin: 50% 50%; }
+.ed-viewer.burning .ed-hot { opacity: 1; animation: edPulse 1.1s ease-in-out infinite; }
+
+/* 强光 / 火星 / 白烟 */
+.ed-viewer .ed-glow { opacity: 0; transition: opacity 0.35s; transform-box: fill-box; transform-origin: 50% 50%; }
+.ed-viewer .ed-spark { opacity: 0; }
+.ed-viewer .ed-smoke { opacity: 0; }
+
+.ed-viewer .ed-product { opacity: 0; transition: opacity 0.9s; }
+.ed-viewer .ed-water { opacity: 0; transition: opacity 0.7s; }
+.ed-viewer .ed-liquid { opacity: 0; transition: opacity 0.7s; }
+.ed-viewer .ed-gas { opacity: 0; transition: opacity 1s; }
+.ed-viewer .ed-flow { opacity: 0; }
+
+.ed-viewer .ed-bub { opacity: 0; }
+
+.ed-viewer .ed-powder {
+  fill: var(--ed-before);
+  transition: fill 1.1s ease;
+}
+
+/* 标签切换 */
+.ed-viewer .ed-tag-after { opacity: 0; transition: opacity 0.8s; }
+
+/* 状态生效 */
+.ed-viewer.water .ed-water { opacity: 1; }
+.ed-viewer.liquid .ed-liquid { opacity: 1; }
+.ed-viewer.gas .ed-gas { opacity: 1; }
+.ed-viewer.product .ed-product { opacity: 1; }
+.ed-viewer.product .ed-powder,
+.ed-viewer.reduced .ed-powder { fill: var(--ed-after); }
+.ed-viewer.product .ed-tag-after,
+.ed-viewer.reduced .ed-tag-after { opacity: 1; }
+.ed-viewer.product .ed-tag-before,
+.ed-viewer.reduced .ed-tag-before { opacity: 0; }
+
+.ed-viewer.bubbling .ed-bub {
+  opacity: 1;
+  animation: edRise 2s linear infinite;
+}
+.ed-viewer.bubbling .ed-bub circle { opacity: 0.85; }
+
+.ed-viewer.burning .ed-glow {
+  opacity: 1;
+  animation: edPulse 1s ease-in-out infinite;
+}
+.ed-viewer.burning .ed-spark {
+  opacity: 1;
+  animation: edSparkUp 1.2s ease-out infinite;
+}
+.ed-viewer.burning .ed-spark path:nth-child(2) { animation-delay: 0.18s; }
+.ed-viewer.burning .ed-spark path:nth-child(3) { animation-delay: 0.36s; }
+.ed-viewer.burning .ed-spark path:nth-child(4) { animation-delay: 0.54s; }
+.ed-viewer.burning .ed-smoke {
+  opacity: 0.9;
+  animation: edSmokeUp 2.6s ease-out infinite;
+}
+
+.ed-viewer.flowing .ed-flow {
+  opacity: 0.9;
+  animation: edDash 1.6s linear infinite;
+}
+.ed-viewer.flowing .ed-flow path {
+  animation: edDash 1.6s linear infinite;
+}
+
+.ed-viewer .ed-tail { opacity: 0; transition: opacity 0.5s; transform-box: fill-box; transform-origin: 50% 100%; }
+.ed-viewer.tail .ed-tail { opacity: 1; animation: edFlick 1.4s ease-in-out infinite; }
+
+/* ================= 场景：镁条燃烧 ================= */
+.ed-viewer[data-scene="mg"] .mg-flame {
+  opacity: 0;
+  transition: opacity 0.4s;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.ed-viewer[data-scene="mg"].lit .mg-flame { opacity: 1; animation: edFlick 1.15s ease-in-out infinite; }
+.ed-viewer[data-scene="mg"] .mg-tools { transition: transform 0.95s cubic-bezier(0.4, 0.05, 0.3, 1); }
+.ed-viewer[data-scene="mg"].burning .mg-tools,
+.ed-viewer[data-scene="mg"].smoke .mg-tools,
+.ed-viewer[data-scene="mg"].product .mg-tools { transform: translate(-150px, 0); }
+.ed-viewer[data-scene="mg"] .mg-tip { opacity: 0; transition: opacity 0.45s; }
+.ed-viewer[data-scene="mg"].lit .mg-tip { opacity: 1; }
+.ed-viewer[data-scene="mg"] .mg-glow { opacity: 0; transition: opacity 0.3s; transform-box: fill-box; transform-origin: 50% 50%; }
+.ed-viewer[data-scene="mg"].burning .mg-glow { opacity: 1; animation: edPulse 1s ease-in-out infinite; }
+.ed-viewer[data-scene="mg"].smoke .mg-glow { opacity: 0.5; animation: none; }
+.ed-viewer[data-scene="mg"] .mg-spark { opacity: 0; }
+.ed-viewer[data-scene="mg"].burning .mg-spark { opacity: 1; animation: edSparkUp 1.2s ease-out infinite; }
+.ed-viewer[data-scene="mg"] .mg-shine { opacity: 0; }
+.ed-viewer[data-scene="mg"].polish .mg-shine { opacity: 1; animation: edShine 1.9s ease-in-out infinite; }
+.ed-viewer[data-scene="mg"].burning .mg-shine,
+.ed-viewer[data-scene="mg"].smoke .mg-shine,
+.ed-viewer[data-scene="mg"].product .mg-shine { opacity: 0; animation: none; }
+.ed-viewer[data-scene="mg"] .mg-smoke { opacity: 0; }
+.ed-viewer[data-scene="mg"].smoke .mg-smoke { opacity: 0.85; animation: edSmokeUp 2.6s ease-out infinite; }
+.ed-viewer[data-scene="mg"] .mg-product { opacity: 0; transition: opacity 0.9s; }
+.ed-viewer[data-scene="mg"].product .mg-product { opacity: 1; }
+
+/* ================= 场景：CO 还原 ================= */
+.ed-viewer[data-scene="co"] .ed-glow { opacity: 0; transition: opacity 0.6s; }
+.ed-viewer[data-scene="co"].lit .ed-glow { opacity: 0.7; }
+.ed-viewer[data-scene="co"].final .ed-glow { opacity: 0; }
+
+/* ================= 场景：石灰水 ================= */
+.ed-viewer .ed-cloud { opacity: 0; transition: opacity 1.2s; }
+.ed-viewer .ed-sed {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
+  opacity: 0;
+  transition: transform 1.6s cubic-bezier(0.4, 0.9, 0.3, 1), opacity 0.9s;
+}
+.ed-viewer.cloudy .ed-cloud { opacity: 0.95; }
+.ed-viewer.settling .ed-cloud { opacity: 0.95; }
+.ed-viewer.cloudy .ed-sed { transform: scaleY(0.2); opacity: 0.35; }
+.ed-viewer.settling .ed-sed { transform: scaleY(0.68); opacity: 0.85; }
+.ed-viewer.settled .ed-sed { transform: scaleY(1); opacity: 1; }
+.ed-viewer.clearing .ed-cloud { opacity: 0; }
+.ed-viewer.clearing .ed-sed { transform: scaleY(0.04); opacity: 0.1; }
+.ed-viewer .ed-clear-tag { opacity: 0; transition: opacity 1s; }
+.ed-viewer.clearing .ed-clear-tag { opacity: 1; }
+
+/* ================= 关键帧 ================= */
+@keyframes edFlick {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(0.96, 1.08); }
+}
+@keyframes edPulse {
+  0%, 100% { opacity: 0.72; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes edSparkUp {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes edShine {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.95; }
+}
+@keyframes edSmokeUp {
+  0% { opacity: 0; transform: translateY(4px) scale(0.9); }
+  25% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-26px) scale(1.25); }
+}
+@keyframes edRise {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  18% { opacity: 0.9; }
+  100% { transform: translateY(-34px) scale(1.1); opacity: 0; }
+}
+@keyframes edDash {
+  0% { stroke-dashoffset: 26; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-viewer * {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.05s !important;
+  }
+}
