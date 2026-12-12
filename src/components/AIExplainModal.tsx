@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { X, Lightbulb, Factory, Shield, BookOpen, Database, FlaskConical, HelpCircle, Eye, ArrowRight, RotateCcw } from "lucide-react";
+import { X, Lightbulb, Factory, Shield, BookOpen, Database, FlaskConical, HelpCircle, ArrowRight, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getInquiryForReaction, type InquiryConfig } from "@/data/inquiryLab";
-import LottieScene from "./LottieScene";
 
 interface AIExplainModalProps {
   isOpen: boolean;
@@ -48,11 +47,11 @@ export default function AIExplainModal({
   const [answered, setAnswered] = useState(false);
   const [hintOpen, setHintOpen] = useState(false);
 
-  const totalSteps = inquiry ? (inquiry.hasPredict ? 4 : 3) : 0;
+  const totalSteps = inquiry ? (inquiry.hasPredict ? 3 : 2) : 0;
   const steps = inquiry
     ? inquiry.hasPredict
-      ? ["先猜一猜", "动手看现象", "课本结论", "反应解释"]
-      : ["动手看现象", "课本结论", "反应解释"]
+      ? ["先猜一猜", "课本结论", "反应解释"]
+      : ["课本结论", "反应解释"]
     : [];
 
   // 每次打开重置探究状态
@@ -175,7 +174,7 @@ export default function AIExplainModal({
                   key={label}
                   type="button"
                   onClick={() => {
-                    if (inquiry.hasPredict && i === 0 && !answered) return;
+                    if (inquiry.hasPredict && i > 0 && !answered) return;
                     goStep(i);
                   }}
                   className={cn(
@@ -246,27 +245,8 @@ export default function AIExplainModal({
                 </div>
               )}
 
-              {/* 观察现象步 */}
-              {step === (inquiry.hasPredict ? 1 : 0) && (
-                <div className="animate-fade-in">
-                  <PaneHead icon={<Eye className="h-4 w-4" />} title="动手做 · 观察现象" color="text-sky-400" />
-                  <div className="grid gap-5 md:grid-cols-[minmax(0,340px)_1fr]">
-                    <LottieScene visual={inquiry.visual} />
-                    <div>
-                      <h4 className="mb-2 flex items-center gap-2 text-sm font-semibold text-sky-400">◈ 实验现象</h4>
-                      <p className="rounded-lg border border-darkroom-700 border-l-2 border-l-sky-400 bg-darkroom-950/60 p-3 text-sm leading-loose text-darkroom-100">
-                        {phenomenon || inquiry.textbook.quote}
-                      </p>
-                      <span className="mt-3 inline-block rounded-md bg-sky-500/10 px-2 py-1 text-[11px] text-sky-300">
-                        Lottie 写实时序动画 · 可点阶段 / 自动播放 · 矢量渲染
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              )}
-
               {/* 课本结论步 */}
-              {step === (inquiry.hasPredict ? 2 : 1) && (
+              {step === (inquiry.hasPredict ? 1 : 0) && (
                 <div className="animate-fade-in">
                   <PaneHead icon={<BookOpen className="h-4 w-4" />} title="课本结论 · 对照" color="text-plum-400" />
                   <div className="relative mb-5 rounded-xl border border-darkroom-700 border-l-2 border-l-amber-400 bg-darkroom-950/60 p-4">
@@ -387,7 +367,7 @@ export default function AIExplainModal({
               <p className="mb-5 text-sm leading-loose text-darkroom-300">建议你回顾一下对应方程式的内容。</p>
               <div className="flex flex-wrap justify-center gap-2.5">
                 <button type="button" onClick={() => setHintOpen(false)} className="btn-ghost">再想想</button>
-                <button type="button" onClick={() => { setHintOpen(false); setAnswered(true); goStep(inquiry!.hasPredict ? 2 : 1); }} className="inline-flex items-center gap-1.5 rounded-sm bg-teal-400 px-4 py-2 text-sm font-semibold text-darkroom-950 transition hover:bg-teal-300">
+                <button type="button" onClick={() => { setHintOpen(false); setAnswered(true); goStep(inquiry!.hasPredict ? 1 : 0); }} className="inline-flex items-center gap-1.5 rounded-sm bg-teal-400 px-4 py-2 text-sm font-semibold text-darkroom-950 transition hover:bg-teal-300">
                   直接看课本结论 <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
