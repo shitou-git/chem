@@ -9,6 +9,8 @@ import ReactionNetworkGraph from "./ReactionNetworkGraph";
 
 type GradeFilter = GradeLevel | "全部";
 const GRADE_FILTERS: GradeFilter[] = ["全部", "初中", "高中", "大学"];
+/** 每批渲染的卡片数，避免一次性挂载上千 DOM 节点 + 逐字动画导致卡顿 */
+const PAGE_SIZE = 24;
 
 export default function ReactionStage() {
   const {
@@ -28,6 +30,7 @@ export default function ReactionStage() {
   const [savedFlashId, setSavedFlashId] = useState<string | null>(null);
   const [aiModalReaction, setAiModalReaction] = useState<ChemicalReaction | null>(null);
   const [gradeFilter, setGradeFilter] = useState<GradeFilter | null>(null);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   // 年级浏览模式：独立于元素选择，从全库按学段筛选
   const isGradeMode = gradeFilter !== null;
@@ -37,8 +40,18 @@ export default function ReactionStage() {
     ? REACTIONS
     : getReactionsByGrade(gradeFilter);
 
+  // 只渲染前 visibleCount 条，其余按需追加，避免上万 DOM 节点同时挂载
+  const visibleReactions = displayedReactions.slice(0, visibleCount);
+  const hasMore = visibleCount < displayedReactions.length;
+
+  const handleGradeClick = (g: GradeFilter) => {
+    setGradeFilter((prev) => (prev === g ? null : g));
+    setVisibleCount(PAGE_SIZE); // 切换学段后从头展示
+  };
+
   const handleReset = () => {
     setGradeFilter(null);
+    setVisibleCount(PAGE_SIZE);
     reset();
   };
 
@@ -94,7 +107,7 @@ export default function ReactionStage() {
             <button
               key={g}
               type="button"
-              onClick={() => setGradeFilter((prev) => (prev === g ? null : g))}
+              onClick={() => handleGradeClick(g)}
               className={cn(
                 "min-h-[34px] rounded-sm border px-3 text-xs font-semibold transition",
                 gradeFilter === g
@@ -141,7 +154,7 @@ export default function ReactionStage() {
 
         {displayedReactions.length > 0 ? (
           <div className="grid gap-4 md:grid-cols-2">
-            {displayedReactions.map((reaction, index) => {
+            {visibleReactions.map((reaction, index) => {
               const isSaved = savedReactions.some((r) => r.id === reaction.id);
               return (
                 <article
@@ -172,14 +185,13 @@ export default function ReactionStage() {
                         <span
                           key={i}
                           className={cn(
-                            "inline-block animate-pop-in",
+                            "inline-block",
                             isSub && "eq-sub",
                             isArrow && "eq-arrow",
                             isNumber && !isSub && "eq-coef",
                             isGas && "eq-gas align-super text-sm",
                             isPrecipitate && "eq-precipitate align-super text-sm"
                           )}
-                          style={{ animationDelay: `${i * 20}ms` }}
                         >
                           {char}
                         </span>
@@ -201,14 +213,13 @@ export default function ReactionStage() {
                             <span
                               key={`ion-${i}`}
                               className={cn(
-                                "inline-block animate-pop-in",
+                                "inline-block",
                                 isSup && "text-accent align-super text-xs",
                                 isArrow && "eq-arrow",
                                 isNumber && !isSup && "eq-coef",
                                 isGas && "eq-gas align-super text-xs",
                                 isPrecipitate && "eq-precipitate align-super text-xs"
                               )}
-                              style={{ animationDelay: `${i * 15 + 200}ms` }}
                             >
                               {char}
                             </span>
@@ -279,6 +290,21 @@ export default function ReactionStage() {
               </div>
             </div>
           )
+        )}
+
+        {hasMore && (
+          <div className="mt-5 flex flex-col items-center gap-2">
+            <span className="text-xs text-ink-faint">
+              已显示 {visibleReactions.length} / {displayedReactions.length} 条
+            </span>
+            <button
+              type="button"
+              onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+              className="min-h-[44px] rounded-sm border border-accent/40 bg-accent-soft px-6 text-sm font-semibold text-accent transition hover:bg-accent hover:text-white"
+            >
+              加载更多
+            </button>
+          </div>
         )}
       </div>
 
