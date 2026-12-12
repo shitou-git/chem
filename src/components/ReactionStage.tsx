@@ -2,9 +2,13 @@ import { useState } from "react";
 import { RotateCcw, Bookmark, Check, Beaker, FlaskConical, X, Sparkles, Network } from "lucide-react";
 import { useChemStore } from "@/store/chemStore";
 import { cn } from "@/lib/utils";
-import type { ChemicalReaction } from "@/data/reactions";
+import type { ChemicalReaction, GradeLevel } from "@/data/reactions";
+import { REACTIONS, getReactionsByGrade } from "@/data/reactions";
 import AIExplainModal from "./AIExplainModal";
 import ReactionNetworkGraph from "./ReactionNetworkGraph";
+
+type GradeFilter = GradeLevel | "全部";
+const GRADE_FILTERS: GradeFilter[] = ["全部", "初中", "高中", "大学"];
 
 export default function ReactionStage() {
   const {
@@ -23,6 +27,20 @@ export default function ReactionStage() {
 
   const [savedFlashId, setSavedFlashId] = useState<string | null>(null);
   const [aiModalReaction, setAiModalReaction] = useState<ChemicalReaction | null>(null);
+  const [gradeFilter, setGradeFilter] = useState<GradeFilter | null>(null);
+
+  // 年级浏览模式：独立于元素选择，从全库按学段筛选
+  const isGradeMode = gradeFilter !== null;
+  const displayedReactions = gradeFilter === null
+    ? currentReactions
+    : gradeFilter === "全部"
+    ? REACTIONS
+    : getReactionsByGrade(gradeFilter);
+
+  const handleReset = () => {
+    setGradeFilter(null);
+    reset();
+  };
 
   const handleSave = (reaction: ChemicalReaction) => {
     saveReaction(reaction);
@@ -35,11 +53,15 @@ export default function ReactionStage() {
   };
 
   const messageTone =
-    currentReactions.length > 0
+    displayedReactions.length > 0
       ? "is-found"
       : selectedElements.length > 0
       ? "is-selecting"
       : "";
+
+  const displayMessage = isGradeMode
+    ? `按学段浏览：${gradeFilter}　·　共 ${displayedReactions.length} 条反应`
+    : message;
 
   return (
     <>
@@ -59,11 +81,34 @@ export default function ReactionStage() {
             {selectedElements.length > 0 && (
               <span className="tag tag-accent">已选 {selectedElements.length} 个</span>
             )}
-            <button type="button" onClick={reset} className="btn-ghost">
+            <button type="button" onClick={handleReset} className="btn-ghost">
               <RotateCcw className="h-4 w-4" />
               重置
             </button>
           </div>
+        </div>
+
+        <div className="mb-4 flex flex-wrap items-center gap-2 paper-card-inset p-3">
+          <span className="field-label">按学段浏览</span>
+          {GRADE_FILTERS.map((g) => (
+            <button
+              key={g}
+              type="button"
+              onClick={() => setGradeFilter((prev) => (prev === g ? null : g))}
+              className={cn(
+                "min-h-[34px] rounded-sm border px-3 text-xs font-semibold transition",
+                gradeFilter === g
+                  ? "border-accent bg-accent text-white"
+                  : "border-rule bg-sheet text-ink-soft hover:border-accent hover:text-accent"
+              )}
+              aria-pressed={gradeFilter === g}
+            >
+              {g}
+            </button>
+          ))}
+          {isGradeMode && (
+            <span className="ml-auto text-xs text-ink-faint">再次点击可退出浏览</span>
+          )}
         </div>
 
         {selectedElements.length > 0 && (
@@ -91,12 +136,12 @@ export default function ReactionStage() {
         )}
 
         <div className={cn("status-note mb-5", messageTone)} role="status" aria-live="polite">
-          {message}
+          {displayMessage}
         </div>
 
-        {currentReactions.length > 0 ? (
+        {displayedReactions.length > 0 ? (
           <div className="grid gap-4 md:grid-cols-2">
-            {currentReactions.map((reaction, index) => {
+            {displayedReactions.map((reaction, index) => {
               const isSaved = savedReactions.some((r) => r.id === reaction.id);
               return (
                 <article
@@ -248,6 +293,7 @@ export default function ReactionStage() {
           ionicEquation={aiModalReaction.ionicEquation}
           phenomenon={aiModalReaction.phenomenon}
           explanation={aiModalReaction.explanation}
+          reaction={aiModalReaction}
         />
       )}
 

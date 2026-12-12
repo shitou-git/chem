@@ -69,6 +69,7 @@ export default function ReactionNetworkGraph({
   reactionId,
 }: ReactionNetworkGraphProps) {
   const [aiModalData, setAiModalData] = useState<{
+    reactionId: string;
     equation: string;
     productName: string;
     condition: string;
@@ -311,6 +312,7 @@ export default function ReactionNetworkGraph({
       if (!data) return;
       const targetReaction = REACTIONS.find((r) => r.id === data.reactionId);
       setAiModalData({
+        reactionId: data.reactionId,
         equation: data.equation,
         productName: data.productName,
         condition: data.condition,
@@ -403,6 +405,7 @@ export default function ReactionNetworkGraph({
           ionicEquation={aiModalData.ionicEquation}
           phenomenon={aiModalData.phenomenon}
           explanation={aiModalData.explanation}
+          reaction={REACTIONS.find((r) => r.id === aiModalData.reactionId)}
         />
       )}
 

@@ -34,6 +34,11 @@ const ReactionTypeEnum = z.enum([
   "其他",
 ]);
 
+/** 学段标签：初中 / 高中 / 大学（可多选，按课标人工核对打标） */
+export type GradeLevel = "初中" | "高中" | "大学";
+export const GRADE_LEVELS: GradeLevel[] = ["初中", "高中", "大学"];
+const GradeLevelEnum = z.enum(["初中", "高中", "大学"]);
+
 /** 输出面板四段静态解释（已人工核对，直接读 JSON，不经过 AI） */
 const ExplanationSchema = z.object({
   principle: z.string().min(1),
@@ -45,6 +50,8 @@ const ExplanationSchema = z.object({
 const ChemicalReactionSchema = z.object({
   id: z.string().min(1),
   type: ReactionTypeEnum.optional(),
+  grades: z.array(GradeLevelEnum).optional(),
+  gradesWhy: z.string().optional(),
   reactants: z.array(z.string().min(1)).min(1),
   product: z.string().min(1),
   productName: z.string().min(1),
@@ -277,6 +284,11 @@ export const REACTION_TYPES: ReactionType[] = [
   "酯化",
   "其他",
 ];
+
+/** 按学段筛选全库反应（多标签：grades 含该学段即命中） */
+export function getReactionsByGrade(grade: GradeLevel): ChemicalReaction[] {
+  return REACTIONS.filter((r) => r.grades?.includes(grade));
+}
 
 /** 按物质名称搜索，返回该物质涉及的所有元素符号 */
 export function getSymbolsFromReactions(reactions: { reactants: string[] }[]): string[] {
